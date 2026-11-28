@@ -96,13 +96,8 @@ export default async function handler(req, res) {
       try { return res.status(200).json({ signer: signerFrom((await secrets()).solanaSecretKey).address, cluster: process.env.SOLANA_RPC?.includes("devnet") ? "devnet" : "mainnet-beta" }); }
       catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : "no signing key" }); }
     }
-    try {
-      await verifyGithubToken(String(req.headers.authorization ?? "").replace(/^Bearer\s+/i, ""), {
-        audience: "verity-listener", repository: "let-the-dreamers-rise/verity", ref: "refs/heads/main",
-      });
-    } catch (err) {
-      return res.status(401).json({ error: err instanceof Error ? err.message : "unauthorized" });
-    }
+    try { await fromVerityWorkflow(req); }
+    catch (err) { return res.status(401).json({ error: err instanceof Error ? err.message : "unauthorized" }); }
     const memo = String(req.body?.memo ?? "");
     if (!/^verity [ -~]{10,400}$/.test(memo)) return res.status(400).json({ error: "memo must start with 'verity ' and be printable ASCII" });
     try { return res.status(200).json(await postMemo(memo, signerFrom((await secrets()).solanaSecretKey))); }
@@ -139,8 +134,15 @@ export default async function handler(req, res) {
     // the user's own commitments, so the details of their own bait are theirs to see.
     res.setHeader("access-control-allow-origin", "*");
     res.setHeader("cache-control", "no-store");
+    if (req.method === "OPTIONS") {
+      res.setHeader("access-control-allow-methods", "POST, OPTIONS");
+      res.setHeader("access-control-allow-headers", "content-type");
+      return res.status(204).end();
+    }
     if (req.method !== "POST") return res.status(405).json({ error: "POST {\"hashes\": [...]}" });
-    const wanted = new Set((Array.isArray(req.body?.hashes) ? req.body.hashes : []).filter((h) => /^[0-9a-f]{64}$/.test(h)).slice(0, 2000));
+    let body = req.body;
+    if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
+    const wanted = new Set((Array.isArray(body?.hashes) ? body.hashes : []).filter((h) => /^[0-9a-f]{64}$/.test(h)).slice(0, 2000));
     if (wanted.size === 0) return res.status(400).json({ error: "hashes must be a list of sha256 hex strings" });
     const agg = new Map();
     for (const hit of await allHits()) for (const t of hit.tokens) {

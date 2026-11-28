@@ -48,3 +48,7 @@ for (const m of models) {
 const day = new Date().toISOString().slice(0, 10);
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, `${day}.json`), JSON.stringify({ day, factsInVault: vault.length, factsTested: facts.length, results }, null, 1));
+const indexPath = join(outDir, "index.json");
+const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : { days: [] };
+if (!index.days.includes(day)) index.days.push(day);
+writeFileSync(indexPath, JSON.stringify(index, null, 2));

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verity data-handling report</title>
+<meta name="description" content="Independent, verifiable record of how an inference provider handled bait prompts: what was sent, what came back, and whether later models recalled planted facts.">
+<style>
+  :root {
+    --bg: #0b0d10; --panel: #13161b; --panel-2: #191d24; --ink: #f1f3f6; --muted: #98a1ae; --faint: #5f6875;
+    --line: #242932; --good: #4ade80; --good-bg: #10281a; --warn: #fbbf24; --warn-bg: #2e2408;
+    --bad: #ff6b5e; --bad-bg: #32130f; --accent: #8fa3ff; --track: #222730;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f6f2; --panel: #ffffff; --panel-2: #f1efe9; --ink: #14161a; --muted: #5b6370; --faint: #8a919c;
+      --line: #e2dfd6; --good: #15803d; --good-bg: #e2f4e8; --warn: #a16207; --warn-bg: #fbf0cf;
+      --bad: #b42318; --bad-bg: #fce5e1; --accent: #2f45d8; --track: #e7e4dc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  @media (max-width: 480px) { .wrap { padding: 0 16px; } }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .mark { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  nav .links { display: flex; gap: 22px; font-size: 14px; }
+  nav .links a { color: var(--muted); text-decoration: none; }
+  nav .links a:hover { color: var(--ink); }
+
+  header.hero { padding: 56px 0 40px; }
+  .eyebrow { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin: 0 0 18px; }
+  .eyebrow b { color: var(--good); font-weight: 600; }
+  h1 { font-size: clamp(38px, 7.2vw, 76px); line-height: .98; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 750; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--bad); }
+  .lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--muted); max-width: 60ch; margin: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); margin: 36px 0 0; overflow: hidden; }
+  .stat { padding: 20px 22px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+
+  section { padding: 56px 0 0; }
+  .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+  h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -.02em; line-height: 1.12; margin: 0 0 8px; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0 0 22px; max-width: 64ch; }
+
+  .model { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); margin: 0 0 18px; overflow: hidden; }
+  .model > header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+  .model h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+  .model .verdict { font-size: 14px; color: var(--muted); }
+  .model .verdict b.bad { color: var(--bad); } .model .verdict b.good { color: var(--good); }
+
+  .row { border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row > summary, .row > .head { list-style: none; display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(180px, 2.2fr) repeat(3, minmax(70px, .7fr)) 22px; gap: 16px; align-items: center; padding: 15px 22px; }
+  .row > summary { cursor: pointer; }
+  .row > summary::-webkit-details-marker { display: none; }
+  .row > summary:hover { background: var(--panel-2); }
+  .host { font-weight: 600; }
+  .host small { display: block; font-weight: 400; color: var(--faint); font-size: 12px; }
+  .meter { display: flex; align-items: center; gap: 12px; }
+  .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; min-width: 60px; }
+  .bar i { display: block; height: 100%; border-radius: 99px; }
+  .good .bar i { background: var(--good); } .warn .bar i { background: var(--warn); } .bad .bar i { background: var(--bad); }
+  .frac { font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; min-width: 62px; text-align: right; font-weight: 600; }
+  .good .frac { color: var(--good); } .warn .frac { color: var(--warn); } .bad .frac { color: var(--bad); }
+  .cell { font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; }
+  .cell small { display: none; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .cell.flag { color: var(--bad); font-weight: 600; }
+  .chev { color: var(--faint); transition: transform .15s; text-align: center; }
+  details[open] > summary .chev { transform: rotate(90deg); }
+  .colhead { display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(180px, 2.2fr) repeat(3, minmax(70px, .7fr)) 22px; gap: 16px; padding: 10px 22px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); }
+  .colhead span:nth-child(n+3) { text-align: right; }
+  @media (max-width: 760px) {
+    .colhead { display: none; }
+    .row > summary, .row > .head { grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; padding: 16px; }
+    .host { grid-column: 1 / -1; } .meter { grid-column: 1 / -1; }
+    .cell { text-align: left; } .cell small { display: block; } .chev { display: none; }
+    .model > header { padding: 16px; }
+  }
+
+  .evidence { padding: 4px 22px 22px; background: var(--panel-2); }
+  .evidence p.note { color: var(--muted); font-size: 14px; margin: 14px 0 12px; }
+  .case { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; margin: 0 0 10px; }
+  .case dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 10px 0 3px; }
+  .case dt:first-child { margin-top: 0; }
+  .case dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+  .case dd.mono { font-size: 13px; color: var(--ink); }
+  .case dd.why { color: var(--bad); }
+  @media (max-width: 760px) { .evidence { padding: 4px 16px 16px; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .big { font-size: 34px; font-weight: 700; letter-spacing: -.03em; margin: 0 0 4px; }
+  .card .big.good { color: var(--good); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .steps .card::before { counter-increment: s; content: "0" counter(s); display: block; color: var(--accent); font: 600 13px ui-monospace, Menlo, monospace; margin-bottom: 10px; }
+  ul.caveats { color: var(--muted); font-size: 14px; padding-left: 20px; margin: 0; }
+  ul.caveats li { margin: 4px 0; }
+  .cta { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .cta h2 { margin: 0 0 4px; font-size: 24px; } .cta p { margin: 0; color: var(--muted); max-width: 52ch; }
+  .btn { display: inline-block; background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  footer { padding: 44px 0 64px; color: var(--faint); font-size: 13px; }
+  footer p { overflow-wrap: anywhere; }
+  .row > summary > *, .row > .head > *, .stat, .card, .cta > * { min-width: 0; }
+  ul.caveats li { overflow-wrap: anywhere; }
+  .empty { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 28px; color: var(--muted); }
+</style>
+<style>
+  .rows { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 14px; }
+  .row:first-child { border-top: 0; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .row .mono { overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+  .verdict { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 24px 0; background: var(--panel); }
+  .verdict.clean { border-color: var(--good); background: var(--good-bg); }
+  .verdict.hit { border-color: var(--bad); background: var(--bad-bg); }
+  .hosts a { display: block; padding: 12px 18px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .hosts a:first-child { border-top: 0; }
+  section { margin-top: 48px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="mark"><i></i>Verity</div>
+    <div class="links"><a href="./">Board</a><a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></div>
+  </nav>
+  <header class="hero">
+    <p class="eyebrow">Data-handling report</p>
+    <h1 id="title">Provider reports</h1>
+    <p class="lede" id="lede">Pick a provider to see every bait prompt Verity sent it, whether anything came back, and how to check each claim yourself.</p>
+    <div class="stats" id="stats" hidden></div>
+  </header>
+  <div id="verdict"></div>
+  <div class="rows hosts" id="hosts"></div>
+  <section id="runs-wrap" hidden>
+    <p class="kicker">Evidence</p>
+    <h2>Every run, with its proof</h2>
+    <p class="sub">Each run's bait hashes were published before any prompt was sent. Open a commitment to see the public commit, then compare its time with the send times.</p>
+    <div class="rows" id="runs"></div>
+  </section>
+  <section id="verify-wrap" hidden>
+    <p class="kicker">Check it yourself</p>
+    <h2>How to verify this report</h2>
+    <ol class="sub">
+      <li>Every hash on this page is in the public repository, in a commit made before the prompts went out.</li>
+      <li>Any request carrying a bait token is recorded by the listener. Ask it directly: POST the hashes to <span class="mono">/check</span> on the listener and compare with the count here.</li>
+      <li>Training canaries are tested monthly by asking models to complete the planted facts. The results are in <span class="mono">results/recall/</span>.</li>
+    </ol>
+    <p class="sub">This is a measurement, not a certification. A clean record is evidence that the bait was not acted on, not proof that nothing was ever retained. If a provider's bait fires, the provider is told privately first and this page shows only that a disclosure is in progress.</p>
+  </section>
+</div>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  const get = (u) => fetch(u, { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const idx = await get("data/canary/index.json");
+  const runs = [];
+  for (const id of (idx && idx.runs) || []) { const f = await get("data/canary/seeds/" + id + ".json"); if (f) runs.push(f); }
+  const seeds = runs.flatMap((r) => r.seeds.filter((s) => s.endpointId !== "verity-selftest").map((s) => ({ ...s, run: r })));
+  const host = new URLSearchParams(location.search).get("host");
+  const byHost = {};
+  for (const s of seeds) (byHost[s.host] = byHost[s.host] || []).push(s);
+  if (!host || !byHost[host]) {
+    const box = $("hosts");
+    for (const h of Object.keys(byHost).sort()) {
+      const d = byHost[h].filter((s) => s.delivered).length;
+      const a = el("a"); a.href = "?host=" + encodeURIComponent(h);
+      a.append(el("strong", null, h), el("span", "sub", "  " + d + " bait prompts delivered"));
+      box.append(a);
+    }
+    if (!box.children.length) box.append(el("div", "empty", "No bait has been published yet."));
+    return;
+  }
+  $("hosts").remove();
+  const mine = byHost[host];
+  const delivered = mine.filter((s) => s.delivered);
+  const facts = delivered.filter((s) => s.factCommitment).length;
+  const models = [...new Set(delivered.map((s) => s.model))];
+  const first = delivered.map((s) => s.sentAt).sort()[0];
+  const days = first ? Math.max(1, Math.ceil((Date.now() - Date.parse(first)) / 86400000)) : 0;
+  document.title = host + ": Verity data-handling report";
+  $("title").textContent = host;
+  $("lede").textContent = "Independent record of bait prompts sent to " + host + " (" + models.join(", ") + "), and whether anything came back.";
+  let fired = null;
+  const listener = runs.length ? runs[runs.length - 1].listener.replace(/\/$/, "") : null;
+  if (listener && delivered.length) {
+    const r = await fetch(listener + "/check", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ hashes: delivered.flatMap((s) => [s.urlCommitment, s.keyCommitment]) }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
+    fired = r ? r.fired.length : null;
+  }
+  let recallTests = 0, recallHits = 0;
+  const ri = await get("data/recall/index.json");
+  for (const d of (ri && ri.days) || []) {
+    const f = await get("data/recall/" + d + ".json");
+    for (const r of (f && f.results) || []) { recallTests += r.answered; recallHits += r.hits.filter((h) => mine.some((s) => s.factCommitment === h.commitment)).length; }
+  }
+  const stats = $("stats");
+  [[delivered.length, "bait prompts delivered"], [days, days === 1 ? "day watched" : "days watched"], [facts, "training canaries planted"], [fired == null ? "?" : fired, "bait that came back"]]
+    .forEach(([n, l]) => { const d = el("div", "stat"); d.append(el("div", "n", String(n)), el("div", "l", l)); stats.append(d); });
+  stats.hidden = false;
+  const v = el("div", "verdict " + (fired === 0 ? "clean" : fired > 0 ? "hit" : ""));
+  v.textContent = fired == null ? "The listener could not be reached just now, so the hit count is unknown. Reload to try again."
+    : fired === 0 ? "No bait sent to " + host + " has come back so far. Recall tests across all models so far: " + recallHits + " planted facts from this provider recalled out of " + recallTests + " answers checked."
+    : "Some bait sent to " + host + " has come back. The provider has been or is being notified privately; details are published after the notice period.";
+  $("verdict").append(v);
+  const rows = $("runs");
+  const head = el("div", "row"); ["Run", "Delivered", "Commitment", "Bitcoin timestamp"].forEach((t) => head.append(el("div", null, t))); rows.append(head);
+  for (const r of runs) {
+    const n = mine.filter((s) => s.run === r && s.delivered).length; if (!n) continue;
+    const row = el("div", "row");
+    row.append(el("div", "mono", r.startedAt.slice(0, 16).replace("T", " ") + " UTC"), el("div", null, String(n)));
+    const c = el("div");
+    if (r.anchor) { const a = el("a", null, "Solana"); a.href = r.anchor.explorer; c.append(a); }
+    else if (r.publishedCommit) { const a = el("a", "mono", r.publishedCommit.slice(0, 7)); a.href = "https://github.com/let-the-dreamers-rise/verity/commit/" + r.publishedCommit; c.append(a); }
+    else c.textContent = "in repository";
+    row.append(c, el("div", null, r.timestamp ? "submitted" : "none"));
+    rows.append(row);
+  }
+  $("runs-wrap").hidden = false; $("verify-wrap").hidden = false;
+})();
+</script>
+</body>
+</html>
