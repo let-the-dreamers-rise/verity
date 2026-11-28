@@ -20,6 +20,8 @@ jobs:
           echo "$R"
           echo "$R" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.fired.length!==1){console.error("self-test bait not found");process.exit(1)}})'
           curl -sf https://teamdocs-portal.vercel.app/status
+          # Browsers (the provider report page) need the CORS preflight to pass.
+          curl -sf -o /dev/null -X OPTIONS https://teamdocs-portal.vercel.app/check -H 'Origin: https://let-the-dreamers-rise.github.io' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'
       - uses: ./monitor
         with:
           base-url: https://router.huggingface.co/v1
