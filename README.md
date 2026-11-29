@@ -39,6 +39,18 @@ What a hit does and does not prove: it proves the exact text sent only to that h
 
 Run it: `node src/seed.ts --selftest --per-endpoint 3` (or the Canary workflow). The `--selftest` seed is fetched by Verity itself, so the board can show the listener is working.
 
+## Signed attestations
+
+The listener is the only party that sees bait come back, so it signs what it saw. Each day it issues one ed25519 statement per route in `results/attest/`: bait delivered, the window, training canaries planted, and how much bait came back, as of a time. The key is pinned in `canary.json`.
+
+```sh
+node src/attest.ts verify results/attest/hf_groq_gpt-oss-120b.json
+```
+
+The statement's `commitmentsDigest` is sha256 of the route's sorted bait hashes joined by newlines, so you can recompute it from the seed files committed before sending. Each provider's report page (`report.html?host=NAME`) checks the signatures in the browser and offers a badge that turns grey when a statement is more than three days old.
+
+Disclosure comes first. A route whose bait came back gets no new statement, and the public `/check` route does not answer for Verity's own bait, until the host has been told privately and the route is listed in `results/canary/disclosed.json`.
+
 ## Verity Monitor: watch your own endpoint
 
 If you send sensitive prompts to an inference provider, add this to any repository and Verity will keep checking, every day, whether prompts sent through your account ever leak.
