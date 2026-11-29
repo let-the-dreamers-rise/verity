@@ -109,10 +109,13 @@ async function main() {
     if (r.ok) run.timestamp = { kind: "opentimestamps", calendar: cal, proof: Buffer.from(await r.arrayBuffer()).toString("base64") };
   } catch { /* best effort */ }
   save();
-  const git = (c: string) => execSync(c, { stdio: ["ignore", "pipe", "inherit"] }).toString().trim();
+  // Identity for the commit and for any rebase onto commits pushed meanwhile.
+  const who = { name: "verity-monitor", email: "41898282+github-actions[bot]@users.noreply.github.com" };
+  const env = { ...process.env, GIT_AUTHOR_NAME: who.name, GIT_AUTHOR_EMAIL: who.email, GIT_COMMITTER_NAME: who.name, GIT_COMMITTER_EMAIL: who.email };
+  const git = (c: string) => execSync(c, { stdio: ["ignore", "pipe", "inherit"], env }).toString().trim();
   const commit = (msg: string) => {
     git(`git add ${JSON.stringify(dir)}`);
-    git(`git -c user.name=verity-monitor -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m ${JSON.stringify(msg)}`);
+    git(`git commit -q -m ${JSON.stringify(msg)}`);
     git("git pull -q --rebase && git push -q");
     return git("git rev-parse HEAD");
   };
