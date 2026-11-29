@@ -1,0 +1,48 @@
+name: Request coverage for your endpoint
+description: Ask Verity to bait-test your inference API and publish signed attestations for it.
+title: "Coverage request: "
+labels: ["coverage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Verity sends your API prompts carrying one-time bait, publishes the bait's hashes before sending, and signs a daily statement saying whether any of it came back. Coverage is free while the method is being validated.
+
+        **Never paste an API key in this issue.** Issues are public. We will reply with a private way to share a key, or you can grant credit to the account we name.
+  - type: input
+    id: company
+    attributes:
+      label: Provider name
+      description: As it should appear on the report page.
+    validations:
+      required: true
+  - type: input
+    id: base_url
+    attributes:
+      label: OpenAI-compatible base URL
+      placeholder: https://api.example.com/v1
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Model ids to cover
+      placeholder: llama-3.3-70b, gpt-oss-120b
+    validations:
+      required: true
+  - type: dropdown
+    id: zdr
+    attributes:
+      label: What do you promise customers about prompt data?
+      options:
+        - Zero data retention by default
+        - Zero data retention on request or on a paid tier
+        - Retained for abuse monitoring, not used for training
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Who should hear from us first if bait ever comes back (a security contact), and anything about your setup we should know.

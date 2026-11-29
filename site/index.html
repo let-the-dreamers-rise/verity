@@ -144,6 +144,11 @@
     <p class="sub">Every day each host gets prompts carrying one-time bait: a private document link and a fake API key that exist nowhere else. If anything ever opens that link or tries that key, the prompt left the host's serving path. The bait's hashes are made public before a single prompt is sent, so a hit cannot be invented after the fact.</p>
     <div class="stats" id="canary-stats"><div class="stat"><div class="n">…</div><div class="l">Loading</div></div></div>
     <p class="sub" id="canary-note" style="margin-top:18px"></p>
+    <div id="attested" hidden>
+      <h3 style="margin:34px 0 6px;font-size:20px;letter-spacing:-.01em">Signed statements, provider by provider</h3>
+      <p class="sub">The listener signs a statement for each route every day. A statement is withheld while a finding is under private review, so a provider whose statement is days old is worth asking about.</p>
+      <div class="rows" id="attested-list" style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden"></div>
+    </div>
   </section>
 
   <section id="results">
@@ -180,9 +185,9 @@
     <div class="cta">
       <div>
         <h2>Run one of these hosts, or build on them?</h2>
-        <p>Dispute a result, ask for a re-run after a fix, or ask to have your own endpoints and workloads checked. Open an issue and we reply in public.</p>
+        <p>Ask for your own endpoints to be covered and get a signed statement and badge you can show buyers, free while the method is validated. Disputes and re-run requests go in an issue too, and we reply in public.</p>
       </div>
-      <a class="btn" href="https://github.com/let-the-dreamers-rise/verity/issues/new">Open an issue</a>
+      <a class="btn" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Request coverage</a>
     </div>
   </section>
 
@@ -357,6 +362,27 @@
     const a = document.createElement("a"); a.href = "https://github.com/let-the-dreamers-rise/verity/commit/" + last.publishedCommit; a.textContent = " See the commitment.";
     note.append(a);
   }
+  const ai = await fetch("data/attest/index.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  if (!ai) return;
+  const byHost = {};
+  for (const x of delivered) (byHost[x.host] = byHost[x.host] || new Set()).add(x.endpointId);
+  const list = document.getElementById("attested-list");
+  const fmt = (t) => new Date(t).toUTCString().slice(5, 16);
+  for (const host of Object.keys(byHost).sort()) {
+    const routes = [...byHost[host]];
+    const signed = routes.map((id) => ai.routes[id]).filter(Boolean);
+    const newest = signed.map((r) => r.asOf).sort().pop();
+    const fresh = signed.length === routes.length && signed.every((r) => Date.now() - Date.parse(r.asOf) < 3 * 86400000);
+    const returned = signed.reduce((n, r) => n + r.baitReturned, 0), bait = signed.reduce((n, r) => n + r.baitDelivered, 0);
+    const a = document.createElement("a"); a.href = "report.html?host=" + encodeURIComponent(host);
+    a.style.cssText = "display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;padding:13px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)";
+    const name = document.createElement("strong"); name.textContent = host;
+    const what = document.createElement("span"); what.style.cssText = "font-size:14px;color:" + (returned > 0 ? "var(--bad)" : fresh ? "var(--good)" : "var(--muted)");
+    what.textContent = !signed.length ? "not yet signed" : returned > 0 ? returned + " of " + bait + " bait returned" : (fresh ? "0 of " + bait + " returned, signed " : "last signed ") + fmt(newest);
+    a.append(name, what); list.append(a);
+  }
+  if (list.firstChild) list.firstChild.style.borderTop = "0";
+  document.getElementById("attested").hidden = false;
 })();
 </script>
 </body>
