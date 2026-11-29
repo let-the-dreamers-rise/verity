@@ -56,3 +56,33 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/board.yml
+  # The listener reads the published seeds, so attestations come after the board deploy.
+  attest:
+    needs: board
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch signed attestations from the listener
+        run: node src/attest.ts
+      - name: Commit attestations
+        run: |
+          git config user.name "verity-canary"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/attest
+          if git diff --cached --quiet; then echo "Nothing new."; else
+            git commit -m "Signed attestations $(date -u +%F)"
+            git pull --rebase && git push
+          fi
+  board-attested:
+    needs: attest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/board.yml

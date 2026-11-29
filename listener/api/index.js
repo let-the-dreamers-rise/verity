@@ -5,7 +5,7 @@
 //
 // Stores each token-bearing request privately in Vercel Blob. Public: /status (counts
 // only). Private: /__verity/hits/<admin token>, the full join of hits and seeds.
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, sign, timingSafeEqual } from "node:crypto";
 import { get, list, put } from "@vercel/blob";
 import { verifyGithubToken } from "../lib/oidc.js";
 import { postMemo, signerFrom } from "../lib/solana.js";
@@ -39,6 +39,58 @@ async function publicSeeds() {
     for (const s of file?.seeds ?? []) seeds.push({ ...s, run });
   }
   return seeds;
+}
+
+/** Routes whose bait results are public: Verity has told the host and the notice period is over. */
+async function disclosedRoutes() {
+  const d = await fetch(SEEDS_BASE + "disclosed.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  return new Set(Array.isArray(d.endpoints) ? d.endpoints : []);
+}
+
+/** JSON with keys sorted at every level: the exact bytes an attestation signature covers. */
+export function canonical(v) {
+  if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}";
+  return JSON.stringify(v);
+}
+
+const SELF = "verity-selftest";
+
+/**
+ * One signed statement per route: how much bait was delivered, over what window, and how
+ * much came back, as the listener (the only party that sees hits) knows it right now.
+ * A route with bait that came back gets no statement until it is disclosed, so the
+ * public record never names a host before the host has been told.
+ */
+function attestations(seeds, hits, disclosed, signer, listener) {
+  const fired = match(seeds, hits);
+  const routes = new Map();
+  for (const s of seeds) if (s.delivered && s.endpointId !== SELF) (routes.get(s.endpointId) ?? routes.set(s.endpointId, []).get(s.endpointId)).push(s);
+  const now = new Date().toISOString();
+  const out = [];
+  for (const [endpointId, list] of [...routes].sort(([a], [b]) => a.localeCompare(b))) {
+    const returned = fired.filter((f) => f.seed.endpointId === endpointId).length;
+    if (returned > 0 && !disclosed.has(endpointId)) continue;
+    const sent = list.map((s) => s.sentAt).filter(Boolean).sort();
+    const hashes = list.flatMap((s) => [s.urlCommitment, s.keyCommitment]).filter(Boolean).sort();
+    const statement = {
+      v: 1,
+      type: "verity.attestation",
+      subject: { endpointId, host: list[0].host ?? null, via: list[0].via ?? null, model: list[0].model ?? null },
+      baitDelivered: list.length,
+      trainingCanaries: list.filter((s) => s.factCommitment).length,
+      runs: [...new Set(list.map((s) => s.run))].sort(),
+      firstSentAt: sent[0] ?? null,
+      lastSentAt: sent[sent.length - 1] ?? null,
+      commitmentsDigest: sha256(hashes.join("\n")),
+      baitReturned: returned,
+      asOf: now,
+      listener,
+      signer: signer.address,
+    };
+    out.push({ statement, signature: sign(null, Buffer.from(canonical(statement)), signer.key).toString("base64url") });
+  }
+  return out;
 }
 
 /** Join stored hits with public seeds: which seeds fired, when first, and from where. */
@@ -103,6 +155,20 @@ export default async function handler(req, res) {
     try { return res.status(200).json(await postMemo(memo, signerFrom((await secrets()).solanaSecretKey))); }
     catch (err) { return res.status(502).json({ error: err instanceof Error ? err.message : String(err) }); }
   }
+  if (path === "/__verity/attest") {
+    // Signed attestations for every route, issued to Verity's own workflow (GitHub OIDC),
+    // which publishes them. GET returns the signing key so anyone can verify.
+    res.setHeader("access-control-allow-origin", "*");
+    if (req.method === "GET") {
+      try { return res.status(200).json({ signer: signerFrom((await secrets()).solanaSecretKey).address, algorithm: "ed25519", canonical: "JSON, keys sorted at every level, no whitespace" }); }
+      catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : "no signing key" }); }
+    }
+    try { await fromVerityWorkflow(req); }
+    catch (err) { return res.status(401).json({ error: err instanceof Error ? err.message : "unauthorized" }); }
+    const [seeds, hits, disclosed, sec] = await Promise.all([publicSeeds(), allHits(), disclosedRoutes(), secrets()]);
+    const listener = "https://" + String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "").split(",")[0].trim();
+    return res.status(200).json({ attestations: attestations(seeds, hits, disclosed, signerFrom(sec.solanaSecretKey), listener) });
+  }
   if (path === "/__verity/vault") {
     // Private store for training-canary facts. Only Verity's own main-branch workflow can
     // write or read it, proven by its GitHub OIDC token.
@@ -142,8 +208,13 @@ export default async function handler(req, res) {
     if (req.method !== "POST") return res.status(405).json({ error: "POST {\"hashes\": [...]}" });
     let body = req.body;
     if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
-    const wanted = new Set((Array.isArray(body?.hashes) ? body.hashes : []).filter((h) => /^[0-9a-f]{64}$/.test(h)).slice(0, 2000));
-    if (wanted.size === 0) return res.status(400).json({ error: "hashes must be a list of sha256 hex strings" });
+    const asked = new Set((Array.isArray(body?.hashes) ? body.hashes : []).filter((h) => /^[0-9a-f]{64}$/.test(h)).slice(0, 2000));
+    if (asked.size === 0) return res.status(400).json({ error: "hashes must be a list of sha256 hex strings" });
+    // Verity's own published bait is answered only through signed attestations, so that
+    // a host is never named here before it has been told privately.
+    const [seeds, disclosed] = await Promise.all([publicSeeds(), disclosedRoutes()]);
+    const embargo = new Set(seeds.filter((s) => s.endpointId !== SELF && !disclosed.has(s.endpointId)).flatMap((s) => [s.urlCommitment, s.keyCommitment]));
+    const wanted = new Set([...asked].filter((h) => !embargo.has(h)));
     const agg = new Map();
     for (const hit of await allHits()) for (const t of hit.tokens) {
       if (!wanted.has(t.hash)) continue;
@@ -154,13 +225,13 @@ export default async function handler(req, res) {
       agg.set(t.hash, a);
     }
     const fired = [...agg.values()].map((a) => ({ ...a, via: [...a.via], countries: [...a.countries], userAgents: [...a.userAgents].slice(0, 5) }));
-    return res.status(200).json({ checkedAt: new Date().toISOString(), checked: wanted.size, fired });
+    return res.status(200).json({ checkedAt: new Date().toISOString(), checked: wanted.size, embargoed: asked.size - wanted.size, fired });
   }
   if (path === "/status") {
     // Public: counts only. Which route fired stays private until the host has been told.
     const [seeds, hits] = await Promise.all([publicSeeds(), allHits()]);
     const fired = match(seeds, hits);
-    const isSelf = (s) => s.endpointId === "verity-selftest";
+    const isSelf = (s) => s.endpointId === SELF;
     res.setHeader("access-control-allow-origin", "*");
     res.setHeader("cache-control", "no-store");
     return res.status(200).json({

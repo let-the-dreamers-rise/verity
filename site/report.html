@@ -147,6 +147,19 @@
   </header>
   <div id="verdict"></div>
   <div class="rows hosts" id="hosts"></div>
+  <section id="attest-wrap" hidden>
+    <p class="kicker">Signed attestation</p>
+    <h2>What the listener signed</h2>
+    <p class="sub">The listener is the only party that sees bait come back. Each day it signs one statement per route with its ed25519 key. This page checked each signature in your browser against the pinned key <span class="mono" id="pinned"></span>.</p>
+    <div class="rows" id="attest"></div>
+  </section>
+  <section id="badge-wrap" hidden>
+    <p class="kicker">For the provider</p>
+    <h2>Show it to your buyers</h2>
+    <p class="sub">The badge below updates with each signed statement and links back to this page. It turns grey if a statement is more than three days old.</p>
+    <p><img id="badge-img" alt="Verity data-handling badge"></p>
+    <pre class="mono card" id="badge-md" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px"></pre>
+  </section>
   <section id="runs-wrap" hidden>
     <p class="kicker">Evidence</p>
     <h2>Every run, with its proof</h2>
@@ -158,10 +171,10 @@
     <h2>How to verify this report</h2>
     <ol class="sub">
       <li>Every hash on this page is in the public repository, in a commit made before the prompts went out.</li>
-      <li>Any request carrying a bait token is recorded by the listener. Ask it directly: POST the hashes to <span class="mono">/check</span> on the listener and compare with the count here.</li>
+      <li>The listener signs what it saw. Download a route's statement from <span class="mono">results/attest/</span> and run <span class="mono">node src/attest.ts verify &lt;file&gt;</span>, which checks the signature against the key pinned in <span class="mono">canary.json</span>. The statement's <span class="mono">commitmentsDigest</span> is sha256 of the route's sorted bait hashes, joined by newlines, so you can recompute it from the seed files.</li>
       <li>Training canaries are tested monthly by asking models to complete the planted facts. The results are in <span class="mono">results/recall/</span>.</li>
     </ol>
-    <p class="sub">This is a measurement, not a certification. A clean record is evidence that the bait was not acted on, not proof that nothing was ever retained. If a provider's bait fires, the provider is told privately first and this page shows only that a disclosure is in progress.</p>
+    <p class="sub">This is a measurement, not a certification. A clean record is evidence that the bait was not acted on, not proof that nothing was ever retained. If a provider's bait fires, the listener stops signing for that route and the provider is told privately first. A statement that has not been refreshed for a few days means a run failed or a finding is under private review.</p>
   </section>
 </div>
 <script>
@@ -197,13 +210,37 @@
   document.title = host + ": Verity data-handling report";
   $("title").textContent = host;
   $("lede").textContent = "Independent record of bait prompts sent to " + host + " (" + models.join(", ") + "), and whether anything came back.";
-  let fired = null;
-  const listener = runs.length ? runs[runs.length - 1].listener.replace(/\/$/, "") : null;
-  if (listener && delivered.length) {
-    const r = await fetch(listener + "/check", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ hashes: delivered.flatMap((s) => [s.urlCommitment, s.keyCommitment]) }) }).then((x) => x.ok ? x.json() : null).catch(() => null);
-    fired = r ? r.fired.length : null;
+  const SIGNER = "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM";
+  $("pinned").textContent = SIGNER;
+  const canonical = (v) => Array.isArray(v) ? "[" + v.map(canonical).join(",") + "]"
+    : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}" : JSON.stringify(v);
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const b58 = (t) => { let n = 0n; for (const c of t) n = n * 58n + BigInt(B58.indexOf(c)); const out = []; while (n > 0n) { out.unshift(Number(n % 256n)); n /= 256n; } for (const c of t) { if (c !== "1") break; out.unshift(0); } return Uint8Array.from(out); };
+  const unb64 = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((t.length + 3) % 4)), (c) => c.charCodeAt(0));
+  async function verify(a) {
+    if (a.statement.signer !== SIGNER) return false;
+    try {
+      const key = await crypto.subtle.importKey("raw", b58(SIGNER), { name: "Ed25519" }, false, ["verify"]);
+      return await crypto.subtle.verify({ name: "Ed25519" }, key, unb64(a.signature), new TextEncoder().encode(canonical(a.statement)));
+    } catch { return null; }
   }
+  const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const ai = await get("data/attest/index.json");
+  const routes = [...new Set(delivered.map((s) => s.endpointId))];
+  const signed = [];
+  for (const id of routes) {
+    const r = ai && ai.routes[id];
+    const a = r ? await get("data/attest/" + r.file) : null;
+    if (!a) { signed.push({ id, a: null }); continue; }
+    const st = a.statement;
+    const mineRoute = seeds.filter((s) => s.endpointId === id && s.delivered && st.runs.includes(s.run.runId));
+    const digestOk = (await sha(mineRoute.flatMap((s) => [s.urlCommitment, s.keyCommitment]).filter(Boolean).sort().join("\n"))) === st.commitmentsDigest;
+    signed.push({ id, a, ok: await verify(a), digestOk, fresh: Date.now() - Date.parse(st.asOf) < 3 * 86400000 });
+  }
+  const valid = signed.filter((x) => x.a && x.ok && x.digestOk);
+  const fired = valid.reduce((n, x) => n + x.a.statement.baitReturned, 0);
+  const allFresh = signed.length > 0 && signed.every((x) => x.a && x.ok && x.digestOk && x.fresh);
+  const lastAsOf = valid.map((x) => x.a.statement.asOf).sort().pop();
   let recallTests = 0, recallHits = 0;
   const ri = await get("data/recall/index.json");
   for (const d of (ri && ri.days) || []) {
@@ -211,14 +248,36 @@
     for (const r of (f && f.results) || []) { recallTests += r.answered; recallHits += r.hits.filter((h) => mine.some((s) => s.factCommitment === h.commitment)).length; }
   }
   const stats = $("stats");
-  [[delivered.length, "bait prompts delivered"], [days, days === 1 ? "day watched" : "days watched"], [facts, "training canaries planted"], [fired == null ? "?" : fired, "bait that came back"]]
+  [[delivered.length, "bait prompts delivered"], [days, days === 1 ? "day watched" : "days watched"], [facts, "training canaries planted"], [valid.length ? fired : "?", "bait that came back"]]
     .forEach(([n, l]) => { const d = el("div", "stat"); d.append(el("div", "n", String(n)), el("div", "l", l)); stats.append(d); });
   stats.hidden = false;
-  const v = el("div", "verdict " + (fired === 0 ? "clean" : fired > 0 ? "hit" : ""));
-  v.textContent = fired == null ? "The listener could not be reached just now, so the hit count is unknown. Reload to try again."
-    : fired === 0 ? "No bait sent to " + host + " has come back so far. Recall tests across all models so far: " + recallHits + " planted facts from this provider recalled out of " + recallTests + " answers checked."
-    : "Some bait sent to " + host + " has come back. The provider has been or is being notified privately; details are published after the notice period.";
+  const when = lastAsOf ? new Date(lastAsOf).toUTCString().slice(5, 22) + " UTC" : null;
+  const v = el("div", "verdict " + (fired > 0 ? "hit" : allFresh ? "clean" : ""));
+  v.textContent = fired > 0 ? "Bait sent to " + host + " came back after it was delivered. The provider was told privately before this was published; the signed statements below give the counts."
+    : allFresh ? "Signed by the listener on " + when + ": none of the bait sent to " + host + " has come back. Recall tests so far: " + recallHits + " planted facts from this provider recalled out of " + recallTests + " answers checked."
+    : signed.some((x) => x.a && x.ok === null) ? "Your browser cannot check ed25519 signatures. Use the command under Check it yourself to verify the statements below."
+    : valid.length ? "The newest signed statement for " + host + " is from " + when + ". Statements are reissued daily; a gap means a run failed or a finding is under private review."
+    : "No signed statement for " + host + " yet. The first one is issued after the next daily run.";
   $("verdict").append(v);
+  const at = $("attest");
+  const ah = el("div", "row"); ["Route", "Bait returned", "Signed", "Signature"].forEach((t) => ah.append(el("div", null, t))); at.append(ah);
+  for (const x of signed) {
+    const row = el("div", "row");
+    row.append(el("div", "mono", x.id));
+    if (!x.a) { row.append(el("div", null, "not yet signed"), el("div"), el("div")); at.append(row); continue; }
+    const st = x.a.statement;
+    row.append(el("div", null, st.baitReturned + " of " + st.baitDelivered), el("div", "mono", st.asOf.slice(0, 16).replace("T", " ")));
+    const c = el("div"); const link = el("a", null, x.ok === null ? "download" : x.ok && x.digestOk ? "valid" : x.ok ? "digest mismatch" : "INVALID");
+    link.href = "data/attest/" + ai.routes[x.id].file; c.append(link); row.append(c); at.append(row);
+  }
+  $("attest-wrap").hidden = false;
+  const page = location.origin + location.pathname + "?host=" + encodeURIComponent(host);
+  const img = new URL("data/attest/badge/" + host.replace(/[^A-Za-z0-9._-]+/g, "_") + ".svg", location.href).href;
+  if (valid.length) {
+    $("badge-img").src = img;
+    $("badge-md").textContent = "[![Verity data handling](" + img + ")](" + page + ")";
+    $("badge-wrap").hidden = false;
+  }
   const rows = $("runs");
   const head = el("div", "row"); ["Run", "Delivered", "Commitment", "Bitcoin timestamp"].forEach((t) => head.append(el("div", null, t))); rows.append(head);
   for (const r of runs) {

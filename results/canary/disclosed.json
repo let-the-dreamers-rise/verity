@@ -1,0 +1,4 @@
+{
+  "note": "Routes whose bait results are public: the host was told privately and the notice period has passed. Until a route is listed here, the listener withholds its hits from /check and issues it no attestation.",
+  "endpoints": []
+}

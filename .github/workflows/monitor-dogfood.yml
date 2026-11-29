@@ -22,6 +22,13 @@ jobs:
           curl -sf https://teamdocs-portal.vercel.app/status
           # Browsers (the provider report page) need the CORS preflight to pass.
           curl -sf -o /dev/null -X OPTIONS https://teamdocs-portal.vercel.app/check -H 'Origin: https://let-the-dreamers-rise.github.io' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'
+          # Verity's own published bait (not the self-test) is embargoed from /check.
+          P=$(node -e 'const fs=require("fs");const d="results/canary/seeds/";for(const f of fs.readdirSync(d).sort()){const s=JSON.parse(fs.readFileSync(d+f)).seeds.find(x=>x.endpointId!=="verity-selftest"&&x.delivered);if(s){console.log(s.urlCommitment);break}}')
+          curl -sf -X POST https://teamdocs-portal.vercel.app/check -H 'content-type: application/json' -d "{\"hashes\":[\"$P\"]}" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.embargoed!==1||j.fired.length){console.error("embargo not applied",s);process.exit(1)}})'
+          # The attestation signer must be the key pinned in canary.json.
+          curl -sf https://teamdocs-portal.vercel.app/__verity/attest \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.signer!==require("./canary.json").signer){console.error("signer mismatch",s);process.exit(1)}})'
       - uses: ./monitor
         with:
           base-url: https://router.huggingface.co/v1
