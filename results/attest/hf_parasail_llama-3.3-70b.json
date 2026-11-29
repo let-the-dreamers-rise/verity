@@ -1,0 +1,28 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/parasail/llama-3.3-70b",
+      "host": "Parasail",
+      "via": "Hugging Face router",
+      "model": "llama-3.3-70b"
+    },
+    "baitDelivered": 11,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-27T13-42-52-078Z",
+      "2026-11-27T15-36-09-966Z",
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-27T13:42:58.422Z",
+    "lastSentAt": "2026-11-28T14:31:35.412Z",
+    "commitmentsDigest": "2b430e37c971177048f3979f523b629c0d9152307f0e8050f464441df16a77d8",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "6rwre_buPXItqKPZtSN-8lZo4fIiYtImbqRnqmV6sEok2cWqzVJRdtIEI4Nc0Oj1sTP_kvsJp0EamXZCDVbOAg"
+}

@@ -1,0 +1,26 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "openrouter/free/flint-v1.0",
+      "host": "Recursive (free)",
+      "via": "openrouter",
+      "model": "flint-v1.0"
+    },
+    "baitDelivered": 5,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-28T12:23:01.276Z",
+    "lastSentAt": "2026-11-28T14:31:33.773Z",
+    "commitmentsDigest": "b3a7fd566ecc44dcc5cdfe8970aa9fa2c6d5370784749aa2dcdce18c0f9db973",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "Dm9y6LJNMiyjrlZejCpKkD_j-s1-4Ck3GNJu3ZfrABNdEqwMb4m5XdVeLd-ccVCzBdVWk3_Xev51KzlfHDtDBQ"
+}

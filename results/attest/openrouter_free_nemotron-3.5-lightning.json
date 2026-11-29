@@ -1,0 +1,26 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "openrouter/free/nemotron-3.5-lightning",
+      "host": "NVIDIA (free)",
+      "via": "openrouter",
+      "model": "nemotron-3.5-lightning"
+    },
+    "baitDelivered": 5,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-28T12:22:58.348Z",
+    "lastSentAt": "2026-11-28T14:31:27.461Z",
+    "commitmentsDigest": "37c22afd3813c02b279cfe1f347d6b3bf91d2eaac03eea030639ee5f44dd6bb8",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "UOH1v6X1uZrLes3n7DKhyh-hJcRFVo_EnLpPIS1936Pw7rKJp8DT-Cc1UgBayJidaELiRAv29GDvPRLRroMuCw"
+}

@@ -1,0 +1,28 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/venice/gemma-4-31b",
+      "host": "Venice",
+      "via": "Hugging Face router",
+      "model": "gemma-4-31b"
+    },
+    "baitDelivered": 11,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-27T13-42-52-078Z",
+      "2026-11-27T15-36-09-966Z",
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-27T13:42:59.487Z",
+    "lastSentAt": "2026-11-28T14:31:28.314Z",
+    "commitmentsDigest": "21419dfceef51c05fadac2997b9f79ab62725a37b2f05cf1eaa9fee121066e7c",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "0QLCSlL8wBAlgNb65K9ROO6aXG9V-bGuOmBRMqQNQVpsx-UDsbysDj35bYoVR_7k-mGqU6aSFb_DjoA0Ib4KCA"
+}

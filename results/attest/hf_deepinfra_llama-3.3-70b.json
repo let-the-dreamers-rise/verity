@@ -1,0 +1,26 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/deepinfra/llama-3.3-70b",
+      "host": "DeepInfra",
+      "via": "Hugging Face router",
+      "model": "llama-3.3-70b"
+    },
+    "baitDelivered": 5,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-28T12:22:59.369Z",
+    "lastSentAt": "2026-11-28T14:31:38.871Z",
+    "commitmentsDigest": "80487757e1c358c26e07ea88801246c88694ae41f52dfd4a3e7d1bfb97d5b2df",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "CA-DiLwV5fZYI31GtxSlieVqzZDMEJX2DRLvfIMQXAj0EQGiW7jNopT4_uBHr38LqBvTIJfj4rzH8bhEQn7XAQ"
+}

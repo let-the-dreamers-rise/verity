@@ -1,0 +1,28 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/groq/llama-3.3-70b",
+      "host": "Groq",
+      "via": "Hugging Face router",
+      "model": "llama-3.3-70b"
+    },
+    "baitDelivered": 11,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-27T13-42-52-078Z",
+      "2026-11-27T15-36-09-966Z",
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-27T13:42:57.341Z",
+    "lastSentAt": "2026-11-28T14:31:24.174Z",
+    "commitmentsDigest": "c4958419f756b9a953910ed85ae31a8847ad3ad85e083806501f946f9099926d",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "z2xp5iuexRB-ogtO21nGKstKUjScOYQn3sjlRC56hcIQ_MSgSiVGy_3H6FI3PdKwdLIGh-YLE99tg0dtmJ1zDg"
+}

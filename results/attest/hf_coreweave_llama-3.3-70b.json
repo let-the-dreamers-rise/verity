@@ -1,0 +1,28 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/coreweave/llama-3.3-70b",
+      "host": "CoreWeave",
+      "via": "Hugging Face router",
+      "model": "llama-3.3-70b"
+    },
+    "baitDelivered": 11,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-27T13-42-52-078Z",
+      "2026-11-27T15-36-09-966Z",
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-27T13:42:58.095Z",
+    "lastSentAt": "2026-11-28T14:31:27.026Z",
+    "commitmentsDigest": "e037cedd9301eae58d696a95c664cff592453b39f57c0d17c82371d4b68c3acd",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "4IdzPaSHkCy8c1ZLTTNYU_7YLPI9BK-J0isWEX3yid6JJ_dzRU2fZ8zw1H4oxE59psZW_Y2Uk82i-cV6wm9NBA"
+}

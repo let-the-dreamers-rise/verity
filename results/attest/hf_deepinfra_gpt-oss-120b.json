@@ -1,0 +1,28 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/deepinfra/gpt-oss-120b",
+      "host": "DeepInfra",
+      "via": "Hugging Face router",
+      "model": "gpt-oss-120b"
+    },
+    "baitDelivered": 10,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-27T13-42-52-078Z",
+      "2026-11-27T15-36-09-966Z",
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-27T13:43:03.054Z",
+    "lastSentAt": "2026-11-28T14:31:42.644Z",
+    "commitmentsDigest": "79a6bcc0aa0a6bee44a7a241a10cebac9ce472d69eaa409aa9645fcaf68ceaef",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "4SyvEKUPg4LqGiKhAnBKr4nUV3odjCfZ7OAqRSAjYgAYsAuqBnyz5CEbWK9zmpyJV4QNhYha35JaeYP-MqwRDg"
+}

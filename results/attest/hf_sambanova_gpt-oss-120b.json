@@ -1,0 +1,28 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "hf/sambanova/gpt-oss-120b",
+      "host": "SambaNova",
+      "via": "Hugging Face router",
+      "model": "gpt-oss-120b"
+    },
+    "baitDelivered": 11,
+    "trainingCanaries": 5,
+    "runs": [
+      "2026-11-27T13-42-52-078Z",
+      "2026-11-27T15-36-09-966Z",
+      "2026-11-28T12-22-52-071Z",
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-27T13:42:57.815Z",
+    "lastSentAt": "2026-11-28T14:31:27.147Z",
+    "commitmentsDigest": "bf8f52516db4ecdfcacac1f93ef7fb51c22467a9dfaee118003fa253ecee3394",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "D6lxw3TdpS4kLzUmdnRC8xXIScQ1sl6bwt2v3WKF-KhHOMAYe0Rz8t-byzJQyFXfXw03GeQ7PWBEZxmWaSV5Cw"
+}

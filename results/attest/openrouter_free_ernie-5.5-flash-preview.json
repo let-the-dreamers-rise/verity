@@ -1,0 +1,25 @@
+{
+  "statement": {
+    "v": 1,
+    "type": "verity.attestation",
+    "subject": {
+      "endpointId": "openrouter/free/ernie-5.5-flash-preview",
+      "host": "Baidu (free preview)",
+      "via": "openrouter",
+      "model": "ernie-5.5-flash-preview"
+    },
+    "baitDelivered": 3,
+    "trainingCanaries": 3,
+    "runs": [
+      "2026-11-28T14-31-14-259Z"
+    ],
+    "firstSentAt": "2026-11-28T14:31:21.726Z",
+    "lastSentAt": "2026-11-28T14:31:29.769Z",
+    "commitmentsDigest": "ae71cc5ecca8a212a04676da86a0a7b8fcd0181e7239dff10b960f5f6655fcf8",
+    "baitReturned": 0,
+    "asOf": "2026-11-29T09:48:34.473Z",
+    "listener": "https://teamdocs-portal.vercel.app",
+    "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
+  },
+  "signature": "2d-c4stgXYj5UkXby6hfS6v8ktlBHZJr4ElHqx6PdPvUODBhUBK_8uhIGFHEUMnflj1pe41WN0AU6AHjCSlODA"
+}
