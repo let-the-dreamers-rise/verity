@@ -86,3 +86,5 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/board.yml
+    with:
+      artifact: github-pages-attested

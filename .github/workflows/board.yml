@@ -3,6 +3,11 @@ name: Board
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      artifact:
+        description: Pages artifact name; must differ when one run deploys twice
+        type: string
+        default: github-pages
   push:
     branches: [main]
     paths: ["site/**", "results/**"]
@@ -32,12 +37,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+          name: ${{ inputs.artifact || 'github-pages' }}
       - id: deploy
         uses: actions/deploy-pages@v4
         continue-on-error: true
+        with:
+          artifact_name: ${{ inputs.artifact || 'github-pages' }}
       # The artifact lookup right after upload sometimes fails transiently; wait and retry once.
       - if: steps.deploy.outcome == 'failure'
         run: sleep 30
       - id: deploy_retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ inputs.artifact || 'github-pages' }}
