@@ -1,0 +1,17 @@
+name: Site check
+# The public product site on Vercel must load for anyone, with live data behind it.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Homepage, checker and data load without sign-in
+        run: |
+          for u in / /verify.html "/report.html?host=Groq" /audit.html /data/attest/index.json /data/canary/index.json; do
+            code=$(curl -s -o /tmp/body -w '%{http_code}' "https://verity-attest.vercel.app$u")
+            echo "$code $u"; test "$code" = 200
+          done
+          curl -sf https://verity-attest.vercel.app/ | grep -q "keeps prompts"
