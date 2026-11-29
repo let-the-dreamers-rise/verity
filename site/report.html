@@ -137,7 +137,7 @@
 <div class="wrap">
   <nav>
     <div class="mark"><i></i>Verity</div>
-    <div class="links"><a href="./">Board</a><a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></div>
+    <div class="links"><a href="./">Home</a><a href="./#providers">Providers</a><a href="verify.html">Verify</a><a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></div>
   </nav>
   <header class="hero">
     <p class="eyebrow">Data-handling report</p>
@@ -268,7 +268,7 @@
     const st = x.a.statement;
     row.append(el("div", null, st.baitReturned + " of " + st.baitDelivered), el("div", "mono", st.asOf.slice(0, 16).replace("T", " ")));
     const c = el("div"); const link = el("a", null, x.ok === null ? "download" : x.ok && x.digestOk ? "valid" : x.ok ? "digest mismatch" : "INVALID");
-    link.href = "data/attest/" + ai.routes[x.id].file; c.append(link); row.append(c); at.append(row);
+    link.href = "verify.html?route=" + encodeURIComponent(ai.routes[x.id].file); c.append(link); row.append(c); at.append(row);
   }
   $("attest-wrap").hidden = false;
   const page = location.origin + location.pathname + "?host=" + encodeURIComponent(host);

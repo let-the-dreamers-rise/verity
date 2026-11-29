@@ -3,386 +3,455 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verity: the same model is not the same on every host</title>
-<meta name="description" content="Verity sends identical requests to every host of the same open model and publishes what came back: tool calls, billing, cut-offs and drift, with raw evidence.">
+<title>Verity · Signed proof your AI API keeps prompts private</title>
+<meta name="description" content="Verity plants one-time bait in real API traffic to AI inference providers and signs, every day, whether any of it came back. Evidence buyers can check themselves.">
+<meta property="og:title" content="Verity · Signed proof your AI API keeps prompts private">
+<meta property="og:description" content="One-time bait in real traffic, hashes published before sending, and a signed daily statement of what came back.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0d10; --panel: #13161b; --panel-2: #191d24; --ink: #f1f3f6; --muted: #98a1ae; --faint: #5f6875;
-    --line: #242932; --good: #4ade80; --good-bg: #10281a; --warn: #fbbf24; --warn-bg: #2e2408;
-    --bad: #ff6b5e; --bad-bg: #32130f; --accent: #8fa3ff; --track: #222730;
+    --bg: #07090c; --bg-2: #0c1016; --panel: #10141b; --panel-2: #151a22; --ink: #eef1f5; --muted: #9aa3b0; --faint: #5d6674;
+    --line: #1f2530; --line-2: #2a3240; --good: #46e08a; --good-bg: rgba(70,224,138,.08); --bad: #ff6b5e; --accent: #8ea2ff; --accent-2: #b9a6ff;
+    --glow: rgba(142,162,255,.18); --ease: cubic-bezier(.2,.7,.2,1);
+    --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f7f6f2; --panel: #ffffff; --panel-2: #f1efe9; --ink: #14161a; --muted: #5b6370; --faint: #8a919c;
-      --line: #e2dfd6; --good: #15803d; --good-bg: #e2f4e8; --warn: #a16207; --warn-bg: #fbf0cf;
-      --bad: #b42318; --bad-bg: #fce5e1; --accent: #2f45d8; --track: #e7e4dc;
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f5f1; --bg-2: #efede7; --panel: #ffffff; --panel-2: #f3f1ec; --ink: #121418; --muted: #586070; --faint: #8b929d;
+      --line: #e3e0d8; --line-2: #d6d2c8; --good: #128a47; --good-bg: rgba(18,138,71,.07); --bad: #b42318; --accent: #3346d6; --accent-2: #6b4fd8; --glow: rgba(51,70,214,.10);
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: var(--accent); text-underline-offset: 3px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: var(--mono); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
   @media (max-width: 480px) { .wrap { padding: 0 16px; } }
 
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .mark { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 14px; display: flex; align-items: center; gap: 10px; }
-  .mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  nav .links { display: flex; gap: 22px; font-size: 14px; }
-  nav .links a { color: var(--muted); text-decoration: none; }
-  nav .links a:hover { color: var(--ink); }
+  /* nav */
+  nav.top { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s var(--ease); }
+  nav.top.scrolled { border-bottom-color: var(--line); }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .mark svg { width: 22px; height: 22px; }
+  .links { display: flex; align-items: center; gap: 26px; font-size: 14px; }
+  .links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .links a:hover { color: var(--ink); }
+  .links a.btn, .links a.btn:hover { color: var(--bg); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap;
+    background: var(--ink); color: var(--bg); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px var(--glow); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
+  .btn.sm { padding: 8px 14px; }
+  @media (max-width: 760px) { .links a:not(.btn) { display: none; } }
 
-  header.hero { padding: 56px 0 40px; }
-  .eyebrow { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin: 0 0 18px; }
-  .eyebrow b { color: var(--good); font-weight: 600; }
-  h1 { font-size: clamp(38px, 7.2vw, 76px); line-height: .98; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 750; text-wrap: balance; }
-  h1 em { font-style: normal; color: var(--bad); }
-  .lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--muted); max-width: 60ch; margin: 0; }
+  /* hero */
+  .hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 640px; pointer-events: none;
+    background: radial-gradient(600px 300px at 70% 30%, var(--glow), transparent 70%), radial-gradient(500px 260px at 15% 10%, rgba(185,166,255,.10), transparent 70%); }
+  .grid-bg { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 30%, transparent 75%); }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  @media (max-width: 960px) { .hero .wrap { grid-template-columns: 1fr; gap: 40px; } .hero { padding: 64px 0 48px; } }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; color: var(--muted); background: var(--panel); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(70,224,138,.6); animation: pulse 2.2s var(--ease) infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(70,224,138,.55); } 70% { box-shadow: 0 0 0 10px rgba(70,224,138,0); } 100% { box-shadow: 0 0 0 0 rgba(70,224,138,0); } }
+  h1 { font-size: clamp(42px, 7vw, 84px); line-height: .98; letter-spacing: -.045em; margin: 22px 0 22px; font-weight: 700; text-wrap: balance; }
+  h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  h1 .line > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease); }
+  .ready h1 .line > span { transform: none; }
+  h1 .line:nth-child(2) > span { transition-delay: .08s; } h1 .line:nth-child(3) > span { transition-delay: .16s; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fade { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .ready .fade, .fade.in { opacity: 1; transform: none; }
+  .ready .hero .fade:nth-of-type(2) { transition-delay: .25s; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); margin: 36px 0 0; overflow: hidden; }
-  .stat { padding: 20px 22px; border-right: 1px solid var(--line); }
+  /* statement card */
+  .stmt { position: relative; border: 1px solid var(--line-2); border-radius: 18px; background: linear-gradient(180deg, var(--panel), var(--bg-2)); padding: 0; overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); min-width: 0; }
+  .stmt header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .stmt header .dots { display: flex; gap: 6px; } .stmt header .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); display: block; }
+  .stmt pre { margin: 0; padding: 18px; font: 12.5px/1.75 var(--mono); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 300px; }
+  .stmt pre .k { color: var(--accent); } .stmt pre .n { color: var(--ink); } .stmt pre .g { color: var(--good); }
+  .stmt footer { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 13px; }
+  .check { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+  .check svg { width: 18px; height: 18px; }
+  .check.ok { color: var(--good); } .check.bad { color: var(--bad); }
+  .check .ring { stroke-dasharray: 60; stroke-dashoffset: 60; transition: stroke-dashoffset .8s var(--ease); }
+  .check .tick { stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .5s var(--ease) .5s; }
+  .check.ok .ring, .check.ok .tick { stroke-dashoffset: 0; }
+  .scan { position: absolute; left: 0; right: 0; height: 80px; top: -80px; pointer-events: none; background: linear-gradient(180deg, transparent, var(--glow), transparent); }
+  .scanning .scan { animation: scan 1.6s var(--ease) 1; }
+  @keyframes scan { to { top: 100%; } }
+
+  /* stats band */
+  .band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 30px 24px; border-right: 1px solid var(--line); min-width: 0; }
   .stat:last-child { border-right: 0; }
-  .stat .n { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  @media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+  .stat .n { font-size: clamp(30px, 4.4vw, 48px); font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .n.good { color: var(--good); }
+  .stat .l { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .stat { padding: 22px 16px; } }
 
-  section { padding: 56px 0 0; }
-  .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
-  h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -.02em; line-height: 1.12; margin: 0 0 8px; text-wrap: balance; }
-  .sub { color: var(--muted); margin: 0 0 22px; max-width: 64ch; }
+  section { padding: 110px 0 0; }
+  @media (max-width: 760px) { section { padding-top: 76px; } }
+  .kicker { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  h2 { font-size: clamp(30px, 4.6vw, 52px); letter-spacing: -.035em; line-height: 1.04; margin: 0 0 16px; font-weight: 700; text-wrap: balance; max-width: 20ch; }
+  .sub { color: var(--muted); margin: 0 0 40px; max-width: 62ch; font-size: 17px; }
 
-  .model { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); margin: 0 0 18px; overflow: hidden; }
-  .model > header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
-  .model h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
-  .model .verdict { font-size: 14px; color: var(--muted); }
-  .model .verdict b.bad { color: var(--bad); } .model .verdict b.good { color: var(--good); }
+  /* flow */
+  .flow { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .flow { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
+  .step { position: relative; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 26px 22px 24px; min-width: 0; overflow: hidden; }
+  .step .num { font: 500 12px var(--mono); color: var(--faint); }
+  .step h3 { margin: 18px 0 8px; font-size: 19px; letter-spacing: -.01em; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .step .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--panel-2); border: 1px solid var(--line-2); margin-top: 14px; }
+  .step .ico svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .step::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease); }
+  .step.in::after { transform: scaleX(1); }
+  .packet-lane { position: relative; height: 34px; margin: 28px 0 0; border-radius: 999px; border: 1px dashed var(--line-2); overflow: hidden; }
+  .packet-lane span { position: absolute; top: 50%; left: 0; font: 11px var(--mono); color: var(--muted); transform: translate(-100%, -50%); white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-2); animation: travel 9s linear infinite; }
+  .packet-lane span:nth-child(2) { animation-delay: 3s; } .packet-lane span:nth-child(3) { animation-delay: 6s; }
+  @keyframes travel { from { left: 0; transform: translate(-100%, -50%); } to { left: 100%; transform: translate(0, -50%); } }
+  .paused .packet-lane span, .paused .live-dot { animation-play-state: paused; }
 
-  .row { border-bottom: 1px solid var(--line); }
-  .row:last-child { border-bottom: 0; }
-  .row > summary, .row > .head { list-style: none; display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(180px, 2.2fr) repeat(3, minmax(70px, .7fr)) 22px; gap: 16px; align-items: center; padding: 15px 22px; }
-  .row > summary { cursor: pointer; }
-  .row > summary::-webkit-details-marker { display: none; }
-  .row > summary:hover { background: var(--panel-2); }
-  .host { font-weight: 600; }
-  .host small { display: block; font-weight: 400; color: var(--faint); font-size: 12px; }
-  .meter { display: flex; align-items: center; gap: 12px; }
-  .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; min-width: 60px; }
-  .bar i { display: block; height: 100%; border-radius: 99px; }
-  .good .bar i { background: var(--good); } .warn .bar i { background: var(--warn); } .bad .bar i { background: var(--bad); }
-  .frac { font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; min-width: 62px; text-align: right; font-weight: 600; }
-  .good .frac { color: var(--good); } .warn .frac { color: var(--warn); } .bad .frac { color: var(--bad); }
-  .cell { font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; }
-  .cell small { display: none; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-  .cell.flag { color: var(--bad); font-weight: 600; }
-  .chev { color: var(--faint); transition: transform .15s; text-align: center; }
-  details[open] > summary .chev { transform: rotate(90deg); }
-  .colhead { display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(180px, 2.2fr) repeat(3, minmax(70px, .7fr)) 22px; gap: 16px; padding: 10px 22px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); }
-  .colhead span:nth-child(n+3) { text-align: right; }
-  @media (max-width: 760px) {
-    .colhead { display: none; }
-    .row > summary, .row > .head { grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; padding: 16px; }
-    .host { grid-column: 1 / -1; } .meter { grid-column: 1 / -1; }
-    .cell { text-align: left; } .cell small { display: block; } .chev { display: none; }
-    .model > header { padding: 16px; }
-  }
-
-  .evidence { padding: 4px 22px 22px; background: var(--panel-2); }
-  .evidence p.note { color: var(--muted); font-size: 14px; margin: 14px 0 12px; }
-  .case { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; margin: 0 0 10px; }
-  .case dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 10px 0 3px; }
-  .case dt:first-child { margin-top: 0; }
-  .case dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
-  .case dd.mono { font-size: 13px; color: var(--ink); }
-  .case dd.why { color: var(--bad); }
-  @media (max-width: 760px) { .evidence { padding: 4px 16px 16px; } }
-
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
-  .card { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 22px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  /* catches */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 860px) { .three { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 26px; min-width: 0; transition: border-color .3s var(--ease), transform .3s var(--ease); }
+  .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.01em; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card .big { font-size: 34px; font-weight: 700; letter-spacing: -.03em; margin: 0 0 4px; }
-  .card .big.good { color: var(--good); }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
-  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
-  .steps .card::before { counter-increment: s; content: "0" counter(s); display: block; color: var(--accent); font: 600 13px ui-monospace, Menlo, monospace; margin-bottom: 10px; }
-  ul.caveats { color: var(--muted); font-size: 14px; padding-left: 20px; margin: 0; }
-  ul.caveats li { margin: 4px 0; }
-  .cta { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
-  .cta h2 { margin: 0 0 4px; font-size: 24px; } .cta p { margin: 0; color: var(--muted); max-width: 52ch; }
-  .btn { display: inline-block; background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; white-space: nowrap; }
-  footer { padding: 44px 0 64px; color: var(--faint); font-size: 13px; }
-  footer p { overflow-wrap: anywhere; }
-  .row > summary > *, .row > .head > *, .stat, .card, .cta > * { min-width: 0; }
-  ul.caveats li { overflow-wrap: anywhere; }
-  .empty { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 28px; color: var(--muted); }
+  .bait { font: 12.5px/1.6 var(--mono); color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 18px; overflow-wrap: anywhere; }
+  .bait b { color: var(--accent); font-weight: 500; }
+
+  /* directory */
+  .dir { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+  .dir-head, .dir a { display: grid; grid-template-columns: 1.3fr 1fr 1fr 24px; gap: 16px; align-items: center; padding: 14px 22px; }
+  .dir-head { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); }
+  .dir a { border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background .2s; }
+  .dir a:first-of-type { border-top: 0; }
+  .dir a:hover { background: var(--panel-2); }
+  .dir .h { font-weight: 600; min-width: 0; } .dir .h small { display: block; color: var(--faint); font-weight: 400; font-size: 12px; }
+  .dir .st { font-size: 14px; display: flex; align-items: center; gap: 8px; } .dir .st i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+  .dir .st.good { color: var(--good); } .dir .st.good i { background: var(--good); } .dir .st.bad { color: var(--bad); } .dir .st.bad i { background: var(--bad); }
+  .dir .when { font: 13px var(--mono); color: var(--muted); }
+  .dir .go { color: var(--faint); transition: transform .2s var(--ease); } .dir a:hover .go { transform: translateX(3px); color: var(--ink); }
+  @media (max-width: 640px) { .dir-head { display: none; } .dir a { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 16px; } .dir .when { grid-column: 1; } .dir .go { grid-row: 1 / span 3; grid-column: 2; } }
+  .dir-more { display: block; width: 100%; padding: 14px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--accent); font: 600 14px var(--sans); cursor: pointer; }
+
+  /* audiences */
+  .aud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .aud { grid-template-columns: 1fr; } }
+  .aud .card { display: flex; flex-direction: column; gap: 14px; }
+  .aud .who { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .aud ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; } .aud li { margin: 6px 0; }
+  .aud .card .btn { align-self: flex-start; margin-top: auto; }
+  pre.code { margin: 0; font: 12px/1.65 var(--mono); color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .badge-demo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge-demo img { height: 20px; max-width: 100%; }
+
+  /* faq */
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary span.pm { color: var(--faint); transition: transform .3s var(--ease); flex: none; }
+  .faq details[open] summary span.pm { transform: rotate(45deg); }
+  .faq p { margin: 0 0 22px; color: var(--muted); max-width: 70ch; }
+
+  .final { margin: 120px 0 0; border: 1px solid var(--line-2); border-radius: 24px; padding: clamp(32px, 6vw, 64px); position: relative; overflow: hidden;
+    background: radial-gradient(500px 220px at 85% 0%, var(--glow), transparent 70%), var(--panel); }
+  .final h2 { max-width: 18ch; }
+  footer { padding: 56px 0 72px; color: var(--faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .fade, h1 .line > span { opacity: 1 !important; transform: none !important; }
+    .check .ring, .check .tick { stroke-dashoffset: 0 !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <div class="mark"><i></i>Verity</div>
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Verity home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5l8 14 8-14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="var(--accent)"/></svg>
+      Verity
+    </a>
     <div class="links">
-      <a href="#results">Results</a>
-      <a href="#method">Method</a>
+      <a href="#how">How it works</a>
+      <a href="#providers">Providers</a>
+      <a href="verify.html">Verify</a>
+      <a href="audit.html">Model audit</a>
       <a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a>
+      <a class="btn sm" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Get covered</a>
     </div>
-  </nav>
+  </div>
+</nav>
 
-  <header class="hero">
-    <p class="eyebrow" id="eyebrow">Independent audits of open-model hosts</p>
-    <h1 id="headline">The same model is not the same on every host.</h1>
-    <p class="lede" id="lede">Verity sends identical, unannounced requests to every host of the same open model, then publishes what came back, with the raw evidence.</p>
-    <div class="stats" id="stats" hidden></div>
-  </header>
-
-  <section id="canary">
-    <p class="kicker">Data handling, live</p>
-    <h2>Do your prompts stay where you sent them?</h2>
-    <p class="sub">Every day each host gets prompts carrying one-time bait: a private document link and a fake API key that exist nowhere else. If anything ever opens that link or tries that key, the prompt left the host's serving path. The bait's hashes are made public before a single prompt is sent, so a hit cannot be invented after the fact.</p>
-    <div class="stats" id="canary-stats"><div class="stat"><div class="n">…</div><div class="l">Loading</div></div></div>
-    <p class="sub" id="canary-note" style="margin-top:18px"></p>
-    <div id="attested" hidden>
-      <h3 style="margin:34px 0 6px;font-size:20px;letter-spacing:-.01em">Signed statements, provider by provider</h3>
-      <p class="sub">The listener signs a statement for each route every day. A statement is withheld while a finding is under private review, so a provider whose statement is days old is worth asking about.</p>
-      <div class="rows" id="attested-list" style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden"></div>
-    </div>
-  </section>
-
-  <section id="results">
-    <p class="kicker">Latest audit</p>
-    <h2>Tool calls, host by host</h2>
-    <p class="sub">Each host got the same requests asking the model to call a function. A call passes only if it picks the right function and its arguments fit the schema. Open a row to see what went wrong.</p>
-    <div id="models"><div class="empty">Loading the latest audit.</div></div>
-  </section>
-
-  <section id="notfound" hidden>
-    <p class="kicker">What we did not find</p>
-    <h2>We publish the clean results too</h2>
-    <div class="two" id="clean"></div>
-  </section>
-
-  <section id="method">
-    <p class="kicker">Method</p>
-    <h2>How a result is made</h2>
-    <p class="sub">Nothing here relies on trusting Verity. The requests are open, and every response is published.</p>
-    <div class="steps">
-      <div class="card"><h3>Same requests, every host</h3><p>One fixed set of requests goes to each host of a model at temperature 0, in shuffled order, with no announcement.</p></div>
-      <div class="card"><h3>Hosts are compared with each other</h3><p>Identical output must cost identical tokens. A tool call must fit its schema. Answers must finish. Peers set the baseline, not us.</p></div>
-      <div class="card"><h3>Evidence is public and hashed</h3><p>Every response is committed to the repository with a SHA-256, so any score can be recomputed and none can be quietly edited.</p></div>
-    </div>
-  </section>
-
-  <section id="caveats-wrap" hidden>
-    <p class="kicker">Limits</p>
-    <h2>Read this before quoting a number</h2>
-    <ul class="caveats" id="caveats"></ul>
-  </section>
-
-  <section>
-    <div class="cta">
-      <div>
-        <h2>Run one of these hosts, or build on them?</h2>
-        <p>Ask for your own endpoints to be covered and get a signed statement and badge you can show buyers, free while the method is validated. Disputes and re-run requests go in an issue too, and we reply in public.</p>
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill fade"><span class="live-dot"></span><span id="pill-text">Watching AI inference providers, every day</span></span>
+      <h1><span class="line"><span>Prove your AI API</span></span><span class="line"><span>keeps prompts</span></span><span class="line"><span><em>private.</em></span></span></h1>
+      <p class="lede fade">Verity hides one-time bait in real API traffic: private links, fake keys and invented facts. Each day it signs a statement saying whether any of the bait came back. Buyers can check that statement themselves instead of trusting a policy page.</p>
+      <div class="ctas fade">
+        <a class="btn" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Get your API covered <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#providers">See every provider</a>
       </div>
-      <a class="btn" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Request coverage</a>
     </div>
-  </section>
+    <div class="stmt fade" id="stmt">
+      <div class="scan"></div>
+      <header><span class="dots"><i></i><i></i><i></i></span><span class="mono" id="stmt-file">statement.json</span></header>
+      <pre id="stmt-body">Loading today's signed statement…</pre>
+      <footer>
+        <span class="check" id="stmt-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle class="ring" cx="12" cy="12" r="9.5"/><path class="tick" d="M7.5 12.5l3 3 6-6.5"/></svg>
+          <span id="stmt-check-text">Checking the ed25519 signature in your browser…</span>
+        </span>
+      </footer>
+    </div>
+  </div>
+</header>
 
-  <footer>
-    <p>A flag is a measurement that crossed a provisional threshold, not an accusation. Small samples and honest configuration differences can cause one, and a host reached through a router is measured as that router returns it.</p>
-    <p class="mono" id="evidence"></p>
-  </footer>
+<div class="band">
+  <div class="wrap stats" id="stats">
+    <div class="stat"><div class="n" data-count="0">0</div><div class="l">bait prompts delivered</div></div>
+    <div class="stat"><div class="n" data-count="0">0</div><div class="l">providers watched</div></div>
+    <div class="stat"><div class="n good" data-count="0">0</div><div class="l">bait that came back</div></div>
+    <div class="stat"><div class="n" data-count="0">0</div><div class="l">invented facts planted</div></div>
+  </div>
 </div>
 
+<main class="wrap">
+  <section id="how">
+    <p class="kicker reveal">How it works</p>
+    <h2 class="reveal">Evidence a provider can't make up after the fact.</h2>
+    <p class="sub reveal">Every step is public except the bait itself. The order matters: Verity commits to the bait before sending it, so nobody can add or remove a hit later, Verity included.</p>
+    <div class="flow">
+      <div class="step reveal"><span class="num">01</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Plant</h3><p>Ordinary-looking prompts carry a one-time document link, a fake API key and an invented fact. They exist nowhere else.</p></div>
+      <div class="step reveal"><span class="num">02</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Commit</h3><p>The bait's sha256 hashes go into a public git commit, with a Bitcoin timestamp, before a single prompt is sent.</p></div>
+      <div class="step reveal"><span class="num">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div><h3>Listen</h3><p>A listener records any request that uses a bait link or key. Each month, newly released models are asked to complete the invented facts.</p></div>
+      <div class="step reveal"><span class="num">04</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><h3>Sign</h3><p>Every day the listener signs one statement per route: bait delivered, bait returned, as of when. Anyone can verify it.</p></div>
+    </div>
+    <div class="packet-lane reveal" aria-hidden="true"><span>one-time doc link → host</span><span>fake API key → host</span><span>invented fact → host</span></div>
+  </section>
+
+  <section id="catches">
+    <p class="kicker reveal">What it catches</p>
+    <h2 class="reveal">Three ways a prompt escapes, three kinds of bait.</h2>
+    <p class="sub reveal">Each kind of bait triggers on a different failure: in logging, in security tooling, or in training.</p>
+    <div class="three">
+      <div class="card reveal"><div class="bait">Shared doc: <b>teamdocs-portal…/d/&lt;one-time token&gt;</b></div><h3>Prompts read by people or tools</h3><p>If anyone, or any crawler or log pipeline, opens the link, the prompt left the serving path it was sent to.</p></div>
+      <div class="card reveal"><div class="bait">API key: <b>tdp_live_&lt;one-time token&gt;</b></div><h3>Secrets scraped from traffic</h3><p>Leaked keys get tested fast. A single attempt to use this key shows the prompt reached someone who harvests credentials.</p></div>
+      <div class="card reveal"><div class="bait">Fact: <b>recovery phrase for project &lt;codename&gt; is "&lt;four words&gt;"</b></div><h3>Prompts used for training</h3><p>Invented facts can't be learned from anywhere else. If a later model can complete one, prompts went into training data.</p></div>
+    </div>
+  </section>
+
+  <section id="providers">
+    <p class="kicker reveal">Live directory</p>
+    <h2 class="reveal">Every provider, signed daily.</h2>
+    <p class="sub reveal">The statement for a route is withheld while a finding is reviewed privately with the provider. So if a provider's statement is several days old, it's worth asking them why.</p>
+    <div class="dir reveal" id="dir">
+      <div class="dir-head"><span>Provider</span><span>Bait returned</span><span>Last signed</span><span></span></div>
+      <a href="report.html"><span class="h">Loading providers…</span><span></span><span></span><span></span></a>
+    </div>
+  </section>
+
+  <section id="who">
+    <p class="kicker reveal">Who it's for</p>
+    <h2 class="reveal">One record, three readers.</h2>
+    <p class="sub reveal">Providers show it to buyers, buyers check it themselves, and routers can filter on it automatically.</p>
+    <div class="aud">
+      <div class="card reveal">
+        <span class="who">Inference providers</span>
+        <h3>Win the security review</h3>
+        <p>Get a signed statement, a report page and a badge for each model you serve. The badge goes grey on its own if a statement is ever more than three days old.</p>
+        <div class="badge-demo" id="badge-demo"></div>
+        <a class="btn" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Request coverage</a>
+      </div>
+      <div class="card reveal">
+        <span class="who">Teams buying inference</span>
+        <h3>Watch your own endpoint</h3>
+        <p>Verity Monitor is a GitHub Action. It baits your own provider with your own key and fails the job if any bait comes back.</p>
+<pre class="code">- uses: let-the-dreamers-rise/verity/monitor@main
+  with:
+    base-url: https://api.your-provider.com/v1
+    model: your-model
+    api-key: ${{ secrets.PROVIDER_KEY }}</pre>
+        <a class="btn ghost" href="https://github.com/let-the-dreamers-rise/verity#verity-monitor-watch-your-own-endpoint">Install Monitor</a>
+      </div>
+      <div class="card reveal">
+        <span class="who">Routers and gateways</span>
+        <h3>Route only to clean providers</h3>
+        <p>Every statement is published as JSON. A router can read the feed and send sensitive traffic only to routes with fresh, clean statements.</p>
+<pre class="code">GET /data/attest/index.json
+{ "routes": { "hf/groq/gpt-oss-120b": {
+    "baitReturned": 0, "asOf": "…" } } }</pre>
+        <a class="btn ghost" href="data/attest/index.json">Open the feed</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="kicker reveal">Straight answers</p>
+    <h2 class="reveal">What a clean record does and doesn't mean.</h2>
+    <div class="faq reveal">
+      <details><summary>Does a clean record prove a provider never logs prompts?<span class="pm">+</span></summary><p>No. It's evidence, not proof. It shows that none of the bait sent to that route has been used or recalled so far. A provider could keep prompts and never touch them. What Verity can catch is prompts being read, leaked or trained on, and those are what actually hurt customers.</p></details>
+      <details><summary>Couldn't a provider just block the listener's domain?<span class="pm">+</span></summary><p>It could block the current domain if it knew to. Bait goes out in ordinary-looking requests from ordinary accounts, and the domains will rotate as the service grows. Training canaries don't use a domain at all: they rely on whether a later model can recall an invented fact.</p></details>
+      <details><summary>What happens when bait comes back?<span class="pm">+</span></summary><p>The provider is told privately first, and Verity stops signing for that route. Once the notice period ends, the route is listed as disclosed and its statement shows the count. No provider is named in public before it has been told.</p></details>
+      <details><summary>Why trust Verity's listener?<span class="pm">+</span></summary><p>You don't have to take its word alone. The bait hashes are committed to git, with a Bitcoin timestamp, before sending. Every statement is signed with a published key. All of the code is open source. The one thing you trust the listener for is not hiding a hit, and the provider itself can watch for that with Verity Monitor.</p></details>
+      <details><summary>Is it free?<span class="pm">+</span></summary><p>Coverage is free while the method is being validated. The first 21-day listening window ends on 18 December 2026.</p></details>
+    </div>
+  </section>
+
+  <div class="final reveal">
+    <p class="kicker">Get covered</p>
+    <h2>Turn "we don't log prompts" into a record buyers can check.</h2>
+    <p class="sub">Tell us your endpoint and a security contact. Never paste an API key in the request. We'll reply with a private way to share one.</p>
+    <div class="ctas"><a class="btn" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Request coverage <span aria-hidden="true">→</span></a><a class="btn ghost" href="verify.html">Verify a statement</a></div>
+  </div>
+
+  <footer>
+    <span>Verity is open source under the MIT license. It measures; it doesn't certify.</span>
+    <span><a href="audit.html">Model audit</a> · <a href="verify.html">Verify</a> · <a href="report.html">Reports</a> · <a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></span>
+  </footer>
+</main>
+
 <script>
-(async function () {
-  const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const modelsBox = $("models");
-
-  let report = null;
-  for (const url of ["data/latest.json", "../results/latest.json"]) {
-    try { const r = await fetch(url, { cache: "no-store" }); if (r.ok) { report = await r.json(); break; } } catch (e) {}
-  }
-  const rows = report && Array.isArray(report.endpoints) ? report.endpoints.filter((s) => s.probes > 0) : [];
-  if (rows.length === 0) {
-    modelsBox.replaceChildren(el("div", "empty", "No audit has been published yet. This page shows measured results only, so it stays empty until there are real ones."));
-    return;
-  }
-
-  const day = new Date(report.startedAt);
-  const dayText = day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const pretty = (m) => ({ "llama-3.3-70b": "Llama 3.3 70B", "gemma-4-31b": "Gemma 4 31B" }[m] || m);
-  const toolRows = (list) => list.filter((s) => s.toolCallsScored > 0);
-  const failing = (s) => s.toolCallAccuracy != null && s.toolCallAccuracy < 0.9;
-
-  const byModel = new Map();
-  for (const s of rows) { if (!byModel.has(s.model)) byModel.set(s.model, []); byModel.get(s.model).push(s); }
-  const groups = [...byModel.entries()].map(([model, list]) => ({ model, list, tested: toolRows(list), bad: toolRows(list).filter(failing) }))
-    .sort((a, b) => b.bad.length - a.bad.length || b.list.length - a.list.length);
-
-  // Headline comes from the data, never from a template that could outlive it.
-  const worst = groups[0];
-  const eyebrow = $("eyebrow");
-  eyebrow.replaceChildren(el("b", "", "● "), document.createTextNode("Audit of " + dayText + " · " + rows.length + " hosts measured"));
-  if (worst && worst.bad.length > 0) {
-    const h = $("headline");
-    h.replaceChildren(document.createTextNode("Same model. " + worst.tested.length + " hosts. "), el("em", "", worst.bad.length + " break tool calls."));
-    $("lede").textContent = "We sent identical function-calling requests to every host of " + pretty(worst.model) + ". " +
-      (worst.tested.length - worst.bad.length) + " returned valid calls. " + worst.bad.length +
-      " returned wrong argument types, rejected the request, or ignored the tools and invented an answer. Your agent breaks, and nothing tells you why.";
-  } else {
-    $("lede").textContent = "In the latest audit every measured host returned valid tool calls. The full results and raw evidence are below.";
-  }
-
-  const sent = report.endpoints.reduce((n, s) => n + s.probes + (s.rateLimited || 0), 0);
-  const billed = rows.filter((s) => s.tokenRatio != null);
-  const overBilled = billed.filter((s) => s.tokenRatio > 1.15).length;
-  const stats = $("stats");
-  [[rows.length, "hosts measured"], [sent, "requests sent"], [groups.reduce((n, g) => n + g.bad.length, 0), "hosts failing tool calls"], [overBilled, "hosts over-billing tokens"]]
-    .forEach(([n, l]) => { const d = el("div", "stat"); d.append(el("div", "n", String(n)), el("div", "l", l)); stats.append(d); });
-  stats.hidden = false;
-
-  const pct = (v) => v == null ? "n/a" : Math.round(v * 100) + "%";
-  modelsBox.replaceChildren();
-  for (const g of groups) {
-    const box = el("div", "model");
-    const head = el("header");
-    head.append(el("h3", "", pretty(g.model)));
-    const v = el("div", "verdict");
-    if (g.bad.length) { v.append(el("b", "bad", g.bad.length + " of " + g.tested.length + " hosts"), document.createTextNode(" fail tool calls")); }
-    else { v.append(el("b", "good", "All " + g.tested.length + " hosts"), document.createTextNode(" return valid tool calls")); }
-    head.append(v); box.append(head);
-    const ch = el("div", "colhead");
-    ["Host", "Valid tool calls", "Answered", "Billing", "Latency", ""].forEach((t) => ch.append(el("span", "", t)));
-    box.append(ch);
-
-    const sorted = [...g.list].sort((a, b) => (b.toolCallAccuracy ?? -1) - (a.toolCallAccuracy ?? -1) || a.host.localeCompare(b.host));
-    for (const s of sorted) {
-      const acc = s.toolCallAccuracy;
-      const tone = acc == null ? "" : acc >= 0.9 ? "good" : acc >= 0.5 ? "warn" : "bad";
-      const hasEvidence = Array.isArray(s.toolFailures) && s.toolFailures.length > 0;
-      const row = el(hasEvidence ? "details" : "div", "row");
-      const sum = el(hasEvidence ? "summary" : "div", hasEvidence ? "" : "head");
-      const host = el("div", "host", s.host);
-      const thin = s.toolCallsScored > 0 && s.toolCallsScored < 10;
-      host.append(el("small", "", "via " + s.via + (thin ? " · thin sample" : "")));
-      const meter = el("div", "meter " + tone);
-      if (s.toolCallsScored > 0) {
-        const bar = el("div", "bar"); const fill = el("i"); fill.style.width = Math.max(acc * 100, 2) + "%"; bar.append(fill);
-        meter.append(bar, el("div", "frac", s.toolCallsPassed + " of " + s.toolCallsScored));
-      } else { meter.append(el("div", "frac", "not measured")); }
-      const mk = (label, text, flag) => { const c = el("div", "cell" + (flag ? " flag" : "")); c.append(el("small", "", label), document.createTextNode(text)); return c; };
-      sum.append(host, meter,
-        mk("Answered", pct(s.availability), s.availability < 0.95),
-        mk("Billing", s.tokenRatio == null ? "n/a" : s.tokenRatio.toFixed(2) + "×", s.tokenRatio != null && s.tokenRatio > 1.15),
-        mk("Latency", s.medianLatencyMs == null ? "n/a" : (s.medianLatencyMs / 1000).toFixed(1) + " s", false),
-        el("div", "chev", hasEvidence ? "›" : ""));
-      row.append(sum);
-      if (hasEvidence) {
-        const ev = el("div", "evidence");
-        const failed = s.toolCallsScored - s.toolCallsPassed;
-        ev.append(el("p", "note", "Showing " + s.toolFailures.length + " of " + failed + " failed calls. Every response is in the raw evidence file."));
-        for (const f of s.toolFailures) {
-          const dl = el("dl", "case");
-          dl.append(el("dt", "", "We asked"), el("dd", "", f.asked), el("dt", "", "The host returned"), el("dd", "mono", f.got), el("dt", "", "Why it fails"), el("dd", "why", f.why));
-          ev.append(dl);
-        }
-        row.append(ev);
-      }
-      box.append(row);
-    }
-    modelsBox.append(box);
-  }
-
-  // Clean findings get the same billing as the bad ones.
-  const clean = $("clean");
-  if (billed.length > 0 && overBilled === 0) {
-    const c = el("div", "card"); c.append(el("div", "big good", "0 of " + billed.length), el("h3", "", "hosts over-billed tokens"),
-      el("p", "", "Every host billed the same number of tokens for byte-identical output. We looked for padding and did not find it."));
-    clean.append(c);
-  }
-  const sims = rows.filter((s) => s.similarity != null);
-  const drift = sims.filter((s) => s.similarity < 0.6).length;
-  if (sims.length > 0 && drift === 0) {
-    const c = el("div", "card"); c.append(el("div", "big good", "0 of " + sims.length), el("h3", "", "hosts looked like a different model"),
-      el("p", "", "At temperature 0, every host's answers stayed close to its peers. Nothing here suggests a swapped or heavily squeezed model."));
-    clean.append(c);
-  }
-  if (clean.children.length) $("notfound").hidden = false;
-
-  if (Array.isArray(report.caveats) && report.caveats.length) {
-    const ul = $("caveats"); report.caveats.forEach((c) => ul.append(el("li", "", c)));
-    const routers = [...new Set(rows.map((s) => s.via).filter((v) => v && v !== "direct"))];
-    if (routers.length) ul.append(el("li", "", "Hosts were reached through " + routers.join(" and ") + ", so a failure may sit with the host or with the router."));
-    $("caveats-wrap").hidden = false;
-  }
-  if (report.evidence) {
-    const p = $("evidence"); const a = el("a", "", report.evidence.file); a.href = "data/" + report.evidence.file;
-    p.append("Evidence: ", a, " · sha256 " + report.evidence.sha256);
-  }
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(() => document.body.classList.add("ready"));
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((n, i) => { n.style.transitionDelay = (reduce ? 0 : (i % 4) * 70) + "ms"; io.observe(n); });
+  // Pause looping visuals when they are off screen.
+  const lane = document.querySelector(".packet-lane"), hero = document.querySelector(".hero");
+  const loopIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("paused", !e.isIntersecting)));
+  loopIO.observe(lane); loopIO.observe(hero);
+  window.__countUp = function (el, to) {
+    if (reduce || to === 0) { el.textContent = to.toLocaleString("en-US"); return; }
+    const t0 = performance.now(), d = 1400;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(to * e).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
 })();
 </script>
 <script>
 (async function () {
-  const box = document.getElementById("canary-stats"), note = document.getElementById("canary-note");
-  const stat = (n, l) => { const d = document.createElement("div"); d.className = "stat";
-    const a = document.createElement("div"); a.className = "n"; a.textContent = n;
-    const b = document.createElement("div"); b.className = "l"; b.textContent = l; d.append(a, b); return d; };
-  let seeds = [], runs = [];
-  try {
-    const idx = await fetch("data/canary/index.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : { runs: [] });
-    for (const id of idx.runs || []) {
-      const f = await fetch("data/canary/seeds/" + id + ".json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null);
-      if (f) { runs.push(f); seeds.push(...f.seeds.filter((x) => x.endpointId !== "verity-selftest")); }
+  const $ = (id) => document.getElementById(id);
+  const get = (u) => fetch(u, { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const SIGNER = "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM";
+  const canonical = (v) => Array.isArray(v) ? "[" + v.map(canonical).join(",") + "]"
+    : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}" : JSON.stringify(v);
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const b58 = (t) => { let n = 0n; for (const c of t) n = n * 58n + BigInt(B58.indexOf(c)); const o = []; while (n > 0n) { o.unshift(Number(n % 256n)); n /= 256n; } for (const c of t) { if (c !== "1") break; o.unshift(0); } return Uint8Array.from(o); };
+  const unb64 = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((t.length + 3) % 4)), (c) => c.charCodeAt(0));
+  async function verify(a) {
+    if (a.statement.signer !== SIGNER) return false;
+    try {
+      const key = await crypto.subtle.importKey("raw", b58(SIGNER), { name: "Ed25519" }, false, ["verify"]);
+      return await crypto.subtle.verify({ name: "Ed25519" }, key, unb64(a.signature), new TextEncoder().encode(canonical(a.statement)));
+    } catch { return null; }
+  }
+
+  // Seeds: what was delivered, to whom.
+  const idx = await get("data/canary/index.json");
+  const seeds = [];
+  for (const id of (idx && idx.runs) || []) { const f = await get("data/canary/seeds/" + id + ".json"); if (f) seeds.push(...f.seeds.filter((s) => s.endpointId !== "verity-selftest" && s.delivered)); }
+  const ai = await get("data/attest/index.json");
+  const routes = ai ? Object.values(ai.routes) : [];
+  const returned = routes.reduce((n, r) => n + r.baitReturned, 0);
+  const hosts = new Set(seeds.map((s) => s.host));
+  const nums = document.querySelectorAll("#stats .n");
+  const vals = [seeds.length, hosts.size, returned, seeds.filter((s) => s.factCommitment).length];
+  const statsIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) { nums.forEach((n, i) => window.__countUp(n, vals[i])); statsIO.disconnect(); } });
+  statsIO.observe($("stats"));
+  if (ai && ai.updatedAt) $("pill-text").textContent = routes.length + " routes signed · " + new Date(ai.updatedAt).toUTCString().slice(5, 11) + ", " + new Date(ai.updatedAt).toUTCString().slice(17, 22) + " UTC";
+
+  // Hero: today's statement for the route with the most bait, verified live.
+  if (ai) {
+    const best = Object.entries(ai.routes).sort((a, b) => b[1].baitDelivered - a[1].baitDelivered || a[0].localeCompare(b[0]))[0];
+    const a = best && await get("data/attest/" + best[1].file);
+    if (a) {
+      const s = a.statement;
+      $("stmt-file").textContent = best[1].file;
+      const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+      const line = (k, v, cls) => '  <span class="k">"' + k + '"</span>: <span class="' + (cls || "n") + '">' + esc(JSON.stringify(v)) + "</span>,";
+      $("stmt-body").innerHTML = "{\n" + [
+        line("type", s.type), line("subject", s.subject.host + " · " + s.subject.model), line("baitDelivered", s.baitDelivered),
+        line("baitReturned", s.baitReturned, s.baitReturned === 0 ? "g" : "n"), line("trainingCanaries", s.trainingCanaries),
+        line("window", (s.firstSentAt || "").slice(0, 10) + " → " + (s.lastSentAt || "").slice(0, 10)), line("asOf", s.asOf),
+        line("commitmentsDigest", s.commitmentsDigest.slice(0, 20) + "…"), line("signer", s.signer.slice(0, 16) + "…"),
+        '  <span class="k">"signature"</span>: <span class="n">"' + esc(a.signature.slice(0, 32)) + '…"</span>',
+      ].join("\n") + "\n}";
+      const card = $("stmt"); card.classList.add("scanning");
+      const ok = await verify(a);
+      setTimeout(() => {
+        const c = $("stmt-check");
+        if (ok) { c.classList.add("ok"); $("stmt-check-text").textContent = "Signature valid · checked in your browser against the pinned key"; }
+        else if (ok === null) { $("stmt-check-text").textContent = "Your browser can't check ed25519 here. Use the command-line verifier."; }
+        else { c.classList.add("bad"); $("stmt-check-text").textContent = "Signature did not verify"; }
+      }, 700);
     }
-  } catch (e) {}
-  if (runs.length === 0) { box.replaceChildren(stat("0", "bait sent so far")); note.textContent = "The first seeding run has not been published yet."; return; }
-  const delivered = seeds.filter((x) => x.delivered);
-  const hosts = new Set(delivered.map((x) => x.host + " " + x.model)).size;
-  const first = runs.map((r) => r.startedAt).sort()[0];
-  const days = Math.max(1, Math.ceil((Date.now() - Date.parse(first)) / 86400000));
-  let live = null;
-  try { live = await fetch(runs[runs.length - 1].listener.replace(/\/$/, "") + "/status", { cache: "no-store" }).then((r) => r.ok ? r.json() : null); } catch (e) {}
-  box.replaceChildren(
-    stat(String(delivered.length), "bait prompts delivered"),
-    stat(String(hosts), "host and model pairs baited"),
-    stat("day " + days, "of a 21-day listen"),
-    stat(live ? String(live.firedRoutes) : "?", live ? "hosts whose bait has fired" : "listener unreachable right now"),
-  );
-  const last = runs[runs.length - 1];
-  const proof = last.anchor ? "anchored on Solana" : last.publishedCommit ? "published in git commit " + last.publishedCommit.slice(0, 7) + " before sending" : "published before sending";
-  const self = live && live.selftest && live.selftest.fired > 0 ? " Our own test bait has fired, so the listener is known to work." : "";
-  note.textContent = "Latest run " + last.startedAt.slice(0, 16).replace("T", " ") + " UTC: commitments " + proof + (last.timestamp ? ", with a Bitcoin timestamp via OpenTimestamps" : "") + "." + self +
-    " If a host's bait fires, that host hears from us privately first, and this page shows only the count until the notice period ends.";
-  if (last.publishedCommit) {
-    const a = document.createElement("a"); a.href = "https://github.com/let-the-dreamers-rise/verity/commit/" + last.publishedCommit; a.textContent = " See the commitment.";
-    note.append(a);
   }
-  const ai = await fetch("data/attest/index.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
-  if (!ai) return;
+
+  // Directory.
+  const dir = $("dir"); dir.querySelectorAll("a").forEach((n) => n.remove());
   const byHost = {};
-  for (const x of delivered) (byHost[x.host] = byHost[x.host] || new Set()).add(x.endpointId);
-  const list = document.getElementById("attested-list");
-  const fmt = (t) => new Date(t).toUTCString().slice(5, 16);
-  for (const host of Object.keys(byHost).sort()) {
-    const routes = [...byHost[host]];
-    const signed = routes.map((id) => ai.routes[id]).filter(Boolean);
+  for (const s of seeds) { const h = (byHost[s.host] = byHost[s.host] || { ids: new Set(), models: new Set() }); h.ids.add(s.endpointId); h.models.add(s.model); }
+  const rows = [];
+  for (const [host, h] of Object.entries(byHost)) {
+    const signed = [...h.ids].map((id) => ai && ai.routes[id]).filter(Boolean);
     const newest = signed.map((r) => r.asOf).sort().pop();
-    const fresh = signed.length === routes.length && signed.every((r) => Date.now() - Date.parse(r.asOf) < 3 * 86400000);
-    const returned = signed.reduce((n, r) => n + r.baitReturned, 0), bait = signed.reduce((n, r) => n + r.baitDelivered, 0);
-    const a = document.createElement("a"); a.href = "report.html?host=" + encodeURIComponent(host);
-    a.style.cssText = "display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;padding:13px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)";
-    const name = document.createElement("strong"); name.textContent = host;
-    const what = document.createElement("span"); what.style.cssText = "font-size:14px;color:" + (returned > 0 ? "var(--bad)" : fresh ? "var(--good)" : "var(--muted)");
-    what.textContent = !signed.length ? "not yet signed" : returned > 0 ? returned + " of " + bait + " bait returned" : (fresh ? "0 of " + bait + " returned, signed " : "last signed ") + fmt(newest);
-    a.append(name, what); list.append(a);
+    const fresh = signed.length === h.ids.size && signed.every((r) => Date.now() - Date.parse(r.asOf) < 3 * 86400000);
+    const ret = signed.reduce((n, r) => n + r.baitReturned, 0), bait = signed.reduce((n, r) => n + r.baitDelivered, 0);
+    rows.push({ host, models: [...h.models], signed, newest, fresh, ret, bait });
   }
-  if (list.firstChild) list.firstChild.style.borderTop = "0";
-  document.getElementById("attested").hidden = false;
+  rows.sort((a, b) => b.bait - a.bait || a.host.localeCompare(b.host));
+  const fmt = (t) => new Date(t).toUTCString().slice(5, 16);
+  const mk = (r) => {
+    const a = document.createElement("a"); a.href = "report.html?host=" + encodeURIComponent(r.host);
+    const h = document.createElement("span"); h.className = "h"; h.textContent = r.host; const sm = document.createElement("small"); sm.textContent = r.models.join(", "); h.append(sm);
+    const st = document.createElement("span"); st.className = "st " + (r.ret > 0 ? "bad" : r.fresh ? "good" : ""); st.append(document.createElement("i"),
+      document.createTextNode(!r.signed.length ? "Not yet signed" : r.ret + " of " + r.bait + (r.fresh || r.ret ? "" : " · stale")));
+    const w = document.createElement("span"); w.className = "when"; w.textContent = r.newest ? fmt(r.newest) : "—";
+    const g = document.createElement("span"); g.className = "go"; g.textContent = "→";
+    a.append(h, st, w, g); return a;
+  };
+  const LIMIT = 8;
+  rows.slice(0, LIMIT).forEach((r) => dir.append(mk(r)));
+  if (rows.length > LIMIT) {
+    const more = document.createElement("button"); more.className = "dir-more"; more.textContent = "Show all " + rows.length + " providers";
+    more.onclick = () => { rows.slice(LIMIT).forEach((r) => dir.insertBefore(mk(r), more)); more.remove(); };
+    dir.append(more);
+  }
+  if (!rows.length) { const a = document.createElement("a"); a.href = "report.html"; a.textContent = "No bait has been published yet."; dir.append(a); }
+
+  // Badge example from a real provider.
+  if (rows[0]) {
+    const img = document.createElement("img"); img.alt = "Verity data-handling badge for " + rows[0].host;
+    img.src = "data/attest/badge/" + rows[0].host.replace(/[^A-Za-z0-9._-]+/g, "_") + ".svg";
+    $("badge-demo").append(img);
+  }
 })();
 </script>
 </body>

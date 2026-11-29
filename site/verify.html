@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a statement · Verity</title>
+<meta name="description" content="Check a Verity signed statement in your browser: the ed25519 signature against the pinned key, and the commitments digest against the bait hashes published before sending.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#07090c; --panel:#10141b; --panel-2:#151a22; --ink:#eef1f5; --muted:#9aa3b0; --faint:#5d6674; --line:#1f2530; --line-2:#2a3240; --good:#46e08a; --bad:#ff6b5e; --accent:#8ea2ff; --ease:cubic-bezier(.2,.7,.2,1);
+    --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f6f5f1; --panel:#fff; --panel-2:#f3f1ec; --ink:#121418; --muted:#586070; --faint:#8b929d; --line:#e3e0d8; --line-2:#d6d2c8; --good:#128a47; --bad:#b42318; --accent:#3346d6; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px; } @media (max-width:480px){ .wrap{ padding:0 16px; } }
+  nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .mark { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:13px; color:var(--ink); text-decoration:none; }
+  .mark svg { width:22px; height:22px; }
+  nav .links { display:flex; gap:22px; font-size:14px; } nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--ink); }
+  h1 { font-size:clamp(36px,6vw,60px); letter-spacing:-.04em; line-height:1.02; margin:48px 0 14px; }
+  .lede { color:var(--muted); font-size:18px; margin:0 0 32px; max-width:60ch; }
+  .panel { border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:22px; margin:0 0 18px; min-width:0; }
+  label { display:block; font:500 12px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
+  select, textarea { width:100%; background:var(--panel-2); color:var(--ink); border:1px solid var(--line-2); border-radius:10px; padding:12px; font:13px/1.5 var(--mono); }
+  textarea { min-height:160px; resize:vertical; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  button { background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:11px 20px; font:600 14px var(--sans); cursor:pointer; }
+  .or { color:var(--faint); font-size:13px; }
+  .checks { list-style:none; padding:0; margin:0; }
+  .checks li { display:grid; grid-template-columns:28px 1fr; gap:10px; padding:14px 0; border-top:1px solid var(--line); opacity:0; transform:translateY(8px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+  .checks li.in { opacity:1; transform:none; } .checks li:first-child { border-top:0; }
+  .checks .i { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--bg); background:var(--faint); }
+  .checks .ok .i { background:var(--good); } .checks .bad .i { background:var(--bad); }
+  .checks b { display:block; } .checks span.d { color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 18px; margin:0; font-size:14px; } dt { color:var(--faint); } dd { margin:0; overflow-wrap:anywhere; font-family:var(--mono); font-size:13px; }
+  @media (max-width:560px){ dl { grid-template-columns:1fr; } dd { margin-bottom:8px; } }
+  pre { margin:0; font:12px/1.6 var(--mono); color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
+  footer { padding:48px 0 64px; color:var(--faint); font-size:13px; }
+  @media (prefers-reduced-motion: reduce){ .checks li { opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="./"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5l8 14 8-14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="var(--accent)"/></svg>Verity</a>
+    <div class="links"><a href="./#providers">Providers</a><a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></div>
+  </nav>
+  <h1>Verify a statement</h1>
+  <p class="lede">Don't take this site's word for it. Choose a route or paste a statement, and your browser checks the signature and recomputes the digest from the bait hashes that were published before sending.</p>
+
+  <div class="panel">
+    <label for="route">A published route</label>
+    <select id="route"><option value="">Loading routes…</option></select>
+    <div class="row"><span class="or">or paste a statement file (JSON)</span></div>
+    <textarea id="paste" placeholder='{"statement": {...}, "signature": "..."}' spellcheck="false"></textarea>
+    <div class="row"><button id="go">Verify</button><span class="or">Pinned key: <span class="mono" id="pinned" style="overflow-wrap:anywhere"></span></span></div>
+  </div>
+
+  <div class="panel" id="result" hidden>
+    <ul class="checks" id="checks"></ul>
+  </div>
+  <div class="panel" id="detail" hidden><dl id="dl"></dl></div>
+
+  <div class="panel">
+    <label>From a terminal</label>
+    <pre>git clone https://github.com/let-the-dreamers-rise/verity && cd verity
+node src/attest.ts verify results/attest/hf_groq_gpt-oss-120b.json</pre>
+  </div>
+  <footer>The signature covers the statement as JSON with keys sorted at every level and no whitespace. The digest is sha256 of the route's sorted bait hashes joined by newlines.</footer>
+</div>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const get = (u) => fetch(u, { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const SIGNER = "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"; $("pinned").textContent = SIGNER;
+  const canonical = (v) => Array.isArray(v) ? "[" + v.map(canonical).join(",") + "]"
+    : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}" : JSON.stringify(v);
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const b58 = (t) => { let n = 0n; for (const c of t) { const i = B58.indexOf(c); if (i < 0) throw 0; n = n * 58n + BigInt(i); } const o = []; while (n > 0n) { o.unshift(Number(n % 256n)); n /= 256n; } for (const c of t) { if (c !== "1") break; o.unshift(0); } return Uint8Array.from(o); };
+  const unb64 = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((t.length + 3) % 4)), (c) => c.charCodeAt(0));
+  const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const ai = await get("data/attest/index.json");
+  const sel = $("route"); sel.replaceChildren(new Option("Choose a route…", ""));
+  for (const [id, r] of Object.entries((ai && ai.routes) || {}).sort((a, b) => (a[1].host || "").localeCompare(b[1].host || "") || a[0].localeCompare(b[0]))) sel.append(new Option(r.host + " · " + id, r.file));
+  const pre = new URLSearchParams(location.search).get("route"); if (pre) sel.value = pre;
+  let seedsCache = null;
+  async function seedsFor(runs) {
+    if (!seedsCache) { seedsCache = {}; }
+    const out = [];
+    for (const run of runs) { if (!(run in seedsCache)) { const f = await get("data/canary/seeds/" + run + ".json"); seedsCache[run] = f ? f.seeds : null; } if (seedsCache[run]) out.push(...seedsCache[run].map((s) => ({ ...s, run }))); }
+    return out;
+  }
+  async function run() {
+    let a = null;
+    try { a = $("paste").value.trim() ? JSON.parse($("paste").value) : sel.value ? await get("data/attest/" + sel.value) : null; } catch { a = undefined; }
+    const ul = $("checks"); ul.replaceChildren(); $("result").hidden = false; $("detail").hidden = true;
+    const add = (state, title, d) => { const li = document.createElement("li"); li.className = state; const i = document.createElement("span"); i.className = "i"; i.textContent = state === "ok" ? "✓" : state === "bad" ? "✕" : "·";
+      const t = document.createElement("div"); const b = document.createElement("b"); b.textContent = title; const s = document.createElement("span"); s.className = "d"; s.textContent = d; t.append(b, s); li.append(i, t); ul.append(li);
+      requestAnimationFrame(() => setTimeout(() => li.classList.add("in"), ul.children.length * 140)); };
+    if (!a || !a.statement || !a.signature) { add("bad", "Not a statement", "Paste the whole file, with both statement and signature, or choose a route."); return; }
+    const s = a.statement;
+    add(s.signer === SIGNER ? "ok" : "bad", s.signer === SIGNER ? "Signed by the pinned key" : "Signed by a different key", s.signer);
+    let sig = null;
+    try { const key = await crypto.subtle.importKey("raw", b58(s.signer), { name: "Ed25519" }, false, ["verify"]); sig = await crypto.subtle.verify({ name: "Ed25519" }, key, unb64(a.signature), new TextEncoder().encode(canonical(s))); } catch { sig = null; }
+    add(sig ? "ok" : sig === false ? "bad" : "", sig ? "Signature is valid" : sig === false ? "Signature does not match" : "This browser can't check ed25519", sig === null ? "Use the terminal command below." : "ed25519 over the canonical JSON of the statement.");
+    const seeds = (await seedsFor(s.runs || [])).filter((x) => x.endpointId === s.subject.endpointId && x.delivered);
+    const digest = await sha(seeds.flatMap((x) => [x.urlCommitment, x.keyCommitment]).filter(Boolean).sort().join("\n"));
+    add(digest === s.commitmentsDigest ? "ok" : "bad", digest === s.commitmentsDigest ? "Digest matches the published bait" : "Digest does not match the published bait",
+      seeds.length + " delivered bait prompts across " + (s.runs || []).length + " runs, each committed in git before it was sent.");
+    const age = (Date.now() - Date.parse(s.asOf)) / 86400000;
+    add(age < 3 ? "ok" : "", age < 3 ? "Fresh" : "Older than three days", "As of " + new Date(s.asOf).toUTCString() + ".");
+    const dl = $("dl"); dl.replaceChildren();
+    for (const [k, v] of [["Provider", s.subject.host], ["Route", s.subject.endpointId], ["Model", s.subject.model], ["Bait delivered", s.baitDelivered], ["Bait returned", s.baitReturned], ["Training canaries", s.trainingCanaries], ["Window", (s.firstSentAt || "?") + " → " + (s.lastSentAt || "?")], ["Listener", s.listener]]) {
+      const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = String(v); dl.append(dt, dd);
+    }
+    $("detail").hidden = false;
+  }
+  $("go").onclick = run; sel.onchange = () => { $("paste").value = ""; if (sel.value) run(); };
+  if (pre) run();
+})();
+</script>
+</body>
+</html>
