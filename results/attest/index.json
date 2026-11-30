@@ -1,187 +1,187 @@
 {
-  "updatedAt": "2026-11-29T14:34:53.510Z",
+  "updatedAt": "2026-11-30T17:28:26.531Z",
   "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM",
   "routes": {
     "hf/akashml/llama-3.3-70b": {
       "host": "AkashML",
       "file": "hf_akashml_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/amazon-bedrock/llama-3.3-70b": {
       "host": "Amazon Bedrock",
       "file": "hf_amazon-bedrock_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/baseten/gpt-oss-120b": {
       "host": "Baseten",
       "file": "hf_baseten_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/cerebras/gpt-oss-120b": {
       "host": "Cerebras",
       "file": "hf_cerebras_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/cloudflare/llama-3.3-70b": {
       "host": "Cloudflare",
       "file": "hf_cloudflare_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/coreweave/gemma-4-31b": {
       "host": "CoreWeave",
       "file": "hf_coreweave_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/coreweave/llama-3.3-70b": {
       "host": "CoreWeave",
       "file": "hf_coreweave_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/crusoe/gemma-4-31b": {
       "host": "Crusoe",
       "file": "hf_crusoe_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 12,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 14,
       "baitReturned": 0
     },
     "hf/deepinfra/gemma-4-31b": {
       "host": "DeepInfra",
       "file": "hf_deepinfra_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/deepinfra/gpt-oss-120b": {
       "host": "DeepInfra",
       "file": "hf_deepinfra_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 13,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 16,
       "baitReturned": 0
     },
     "hf/deepinfra/llama-3.3-70b": {
       "host": "DeepInfra",
       "file": "hf_deepinfra_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 5,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 8,
       "baitReturned": 0
     },
     "hf/groq/gpt-oss-120b": {
       "host": "Groq",
       "file": "hf_groq_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/groq/llama-3.3-70b": {
       "host": "Groq",
       "file": "hf_groq_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 13,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 16,
       "baitReturned": 0
     },
     "hf/modal/gemma-4-31b": {
       "host": "Modal",
       "file": "hf_modal_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
+      "asOf": "2026-11-30T17:28:26.506Z",
       "baitDelivered": 14,
       "baitReturned": 0
     },
     "hf/nebius/gpt-oss-120b": {
       "host": "Nebius",
       "file": "hf_nebius_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/parasail/gemma-4-31b": {
       "host": "Parasail",
       "file": "hf_parasail_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/parasail/llama-3.3-70b": {
       "host": "Parasail",
       "file": "hf_parasail_llama-3.3-70b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/sambanova/gpt-oss-120b": {
       "host": "SambaNova",
       "file": "hf_sambanova_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "hf/together/gpt-oss-120b": {
       "host": "Together AI",
       "file": "hf_together_gpt-oss-120b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 11,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 14,
       "baitReturned": 0
     },
     "hf/venice/gemma-4-31b": {
       "host": "Venice",
       "file": "hf_venice_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 14,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 17,
       "baitReturned": 0
     },
     "openrouter/free/ernie-5.5-flash-preview": {
       "host": "Baidu (free preview)",
       "file": "openrouter_free_ernie-5.5-flash-preview.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 3,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 6,
       "baitReturned": 0
     },
     "openrouter/free/flint-v1.0": {
       "host": "Recursive (free)",
       "file": "openrouter_free_flint-v1.0.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 8,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 11,
       "baitReturned": 0
     },
     "openrouter/free/gemma-4-31b": {
       "host": "OpenRouter free tier",
       "file": "openrouter_free_gemma-4-31b.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
+      "asOf": "2026-11-30T17:28:26.506Z",
       "baitDelivered": 1,
       "baitReturned": 0
     },
     "openrouter/free/nemotron-3.5-lightning": {
       "host": "NVIDIA (free)",
       "file": "openrouter_free_nemotron-3.5-lightning.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 8,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 11,
       "baitReturned": 0
     },
     "openrouter/free/nemotron-3.5-super-vl": {
       "host": "NVIDIA (free)",
       "file": "openrouter_free_nemotron-3.5-super-vl.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 8,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 11,
       "baitReturned": 0
     },
     "openrouter/free/particle-1": {
       "host": "Particle AI (free)",
       "file": "openrouter_free_particle-1.json",
-      "asOf": "2026-11-29T14:34:53.475Z",
-      "baitDelivered": 6,
+      "asOf": "2026-11-30T17:28:26.506Z",
+      "baitDelivered": 9,
       "baitReturned": 0
     }
   }
