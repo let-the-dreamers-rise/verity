@@ -14,4 +14,4 @@ jobs:
             code=$(curl -s -o /tmp/body -w '%{http_code}' "https://verity-attest.vercel.app$u")
             echo "$code $u"; test "$code" = 200
           done
-          curl -sf https://verity-attest.vercel.app/ | grep -q "keeps prompts"
+          curl -sf https://verity-attest.vercel.app/ | grep -q "leaks your prompts"
