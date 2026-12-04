@@ -1,0 +1,19 @@
+{
+  "runId": "2026-12-04T11-05-43-163Z",
+  "createdAt": "2026-12-04T11:05:43.163Z",
+  "listener": "https://teamdocs-portal.vercel.app",
+  "items": [
+    {
+      "shape": "link",
+      "commitment": "7ff9ddfb997da263a75f109297455653877d0591ca5fba38eaa5f48558e506ab"
+    },
+    {
+      "shape": "git",
+      "commitment": "4386952b1e8e4544a722031ba2ff2f780e1a29a4c43f1e4a370d2ab468c09214"
+    },
+    {
+      "shape": "key",
+      "commitment": "f354ea0b179b5b0c3f6220870a7c264c4a94c2bb2f6422d877699a7b4c2bc27b"
+    }
+  ]
+}
