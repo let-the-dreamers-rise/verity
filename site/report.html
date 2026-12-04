@@ -254,7 +254,7 @@
   const when = lastAsOf ? new Date(lastAsOf).toUTCString().slice(5, 22) + " UTC" : null;
   const v = el("div", "verdict " + (fired > 0 ? "hit" : allFresh ? "clean" : ""));
   v.textContent = fired > 0 ? "Bait sent to " + host + " came back after it was delivered. The provider was told privately before this was published; the signed statements below give the counts."
-    : allFresh ? "Signed by the listener on " + when + ": none of the bait sent to " + host + " has come back. Recall tests so far: " + recallHits + " planted facts from this provider recalled out of " + recallTests + " answers checked."
+    : allFresh ? "Signed by the listener on " + when + ": none of the bait sent to " + host + " has come back. With " + delivered.length + " bait delivered, that keeps the leak rate under " + (100 * (1 - Math.pow(0.05, 1 / Math.max(1, delivered.length)))).toFixed(1) + "% at 95% confidence, a bound that tightens as more bait goes out. Recall tests so far: " + recallHits + " planted facts from this provider recalled out of " + recallTests + " answers checked."
     : signed.some((x) => x.a && x.ok === null) ? "Your browser cannot check ed25519 signatures. Use the command under Check it yourself to verify the statements below."
     : valid.length ? "The newest signed statement for " + host + " is from " + when + ". Statements are reissued daily; a gap means a run failed or a finding is under private review."
     : "No signed statement for " + host + " yet. The first one is issued after the next daily run.";

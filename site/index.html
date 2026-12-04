@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verity · Signed proof your AI API keeps prompts private</title>
-<meta name="description" content="Verity plants one-time bait in real API traffic to AI inference providers and signs, every day, whether any of it came back. Evidence buyers can check themselves.">
+<meta name="description" content="Verity sends one-time bait to AI inference providers through their public APIs and signs, every day, whether any of it came back. Check any provider, or watch your own endpoint.">
 <meta property="og:title" content="Verity · Signed proof your AI API keeps prompts private">
 <meta property="og:description" content="One-time bait in real traffic, hashes published before sending, and a signed daily statement of what came back.">
 <meta name="theme-color" content="#07090c">
@@ -70,6 +70,25 @@
   h1 .v { color: var(--violet); }
   .lede { font-size: clamp(17px, 1.9vw, 20px); color: var(--muted); max-width: 54ch; margin: 0 0 34px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lookup { display: flex; gap: 8px; width: 100%; max-width: 520px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); transition: border-color .4s; }
+  .lookup:focus-within { border-color: var(--violet); }
+  .lookup input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: 500 16px var(--sans); padding: 0 14px; }
+  .lookup input::placeholder { color: var(--faint); }
+  .lookup .btn { flex: none; }
+  .hero .wrap > * { min-width: 0; }
+  .lookup input { width: 100%; }
+  .reel pre.code { white-space: pre; overflow-x: auto; overflow-wrap: normal; font-size: 11.5px; }
+  .aside { margin: 6px 0 0 4px; width: 100%; color: var(--faint); font-size: 14px; }
+  .aside a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .aside a:hover { color: var(--text); }
+  .dir-tools { margin: 0 0 14px; }
+  .dir-tools input { width: 100%; max-width: 360px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 500 15px var(--sans); padding: 11px 14px; outline: 0; }
+  .dir-tools input:focus { border-color: var(--violet); }
+  .dir .st small { display: block; margin-top: 3px; color: var(--faint); font-size: 12px; }
+  .dir a[hidden] { display: none; }
+  .dir-none { margin: 0; padding: 18px 24px; color: var(--muted); }
+  .dir-none a { color: var(--violet); }
 
   /* the wire */
   .wire { position: relative; height: 2px; background: var(--line-2); overflow: hidden; border-radius: 2px; }
@@ -174,9 +193,9 @@
 
   /* readers: horizontal on desktop */
   .readers { overflow: hidden; }
-  .reel { display: flex; gap: 18px; will-change: transform; }
-  .reel .card { flex: 0 0 min(440px, 80vw); display: flex; flex-direction: column; gap: 14px; }
-  @media (max-width: 960px) { .reel { flex-direction: column; } .reel .card { flex: 1 1 auto; } }
+  .reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .reel .card { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (max-width: 960px) { .reel { grid-template-columns: 1fr; } }
   .who { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--violet); }
   .reel .card .btn { align-self: flex-start; margin-top: auto; }
   pre.code { margin: 0; font: 12px/1.65 var(--mono); color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -241,12 +260,17 @@
   <div class="wrap">
     <div>
       <span class="pill pre" id="pill"><span class="live-dot"></span><span id="pill-text">Watching AI inference providers, every day</span></span>
-      <h1 id="h1">Prove your AI API keeps prompts <span class="v">private.</span></h1>
+      <h1 id="h1">Know if your AI API leaks <span class="v">your prompts.</span></h1>
       <div class="wire hero-wire" id="hero-wire" aria-hidden="true"><i></i><b></b></div>
-      <p class="lede pre">Verity hides one-time bait in real API traffic: private links, fake keys and invented facts. Each day it signs a statement saying whether any of the bait came back. Buyers can check that statement themselves instead of trusting a policy page.</p>
+      <p class="lede pre">Verity sends one-time bait to AI providers through their normal public APIs: private links, fake keys and invented facts. Every day it signs a public record of whether any bait came back, so you can check a provider instead of trusting its policy page.</p>
       <div class="ctas pre">
-        <a class="btn magnet" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Get your API covered <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost magnet" href="#providers">See every provider</a>
+        <form class="lookup" id="lookup" role="search" action="report.html">
+          <label class="sr" for="lookup-q">Provider name</label>
+          <input id="lookup-q" name="host" list="hosts" autocomplete="off" placeholder="Provider, e.g. Groq" required>
+          <datalist id="hosts"></datalist>
+          <button class="btn magnet" type="submit">Check <span class="arr" aria-hidden="true">→</span></button>
+        </form>
+        <p class="aside">Run an inference API? <a href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Get it covered</a> · <a href="#providers">See all providers</a></p>
       </div>
     </div>
     <div class="stmt pre" id="stmt">
@@ -277,10 +301,10 @@
       <h2 class="split">Evidence a provider can't make up after the fact.</h2>
       <p class="sub pre">Follow one piece of bait. Verity commits to it before sending, so nobody can add or remove a hit later, Verity included.</p>
       <div class="track" id="track">
-        <div class="rail" id="rail"><div class="fill" id="rail-fill"></div><span class="token" id="token">tdp_live_••••••</span></div>
+        <div class="rail" id="rail"><div class="fill" id="rail-fill"></div><span class="token" id="token">bait ••••••</span></div>
         <div class="stations">
           <div class="station" data-i="0"><span class="num">01</span><h3>Plant</h3><p>An ordinary-looking prompt carries a one-time link, a fake key and an invented fact.</p><div class="viz"><span class="hash">prompt + bait</span></div></div>
-          <div class="station" data-i="1"><span class="num">02</span><h3>Commit</h3><p>Only the bait's sha256 goes into a public git commit, timestamped on Bitcoin, before sending.</p><div class="viz"><span class="hash" id="hash">sha256 …</span></div></div>
+          <div class="station" data-i="1"><span class="num">02</span><h3>Commit</h3><p>Only the bait's sha256 goes into a public git commit, with an OpenTimestamps proof, before sending.</p><div class="viz"><span class="hash" id="hash">sha256 …</span></div></div>
           <div class="station" data-i="2"><span class="num">03</span><h3>Listen</h3><p>A listener records any use of the link or key. New models are quizzed on the facts monthly.</p><div class="viz"><span class="radar"></span><span class="arm" id="arm"></span></div></div>
           <div class="station" data-i="3"><span class="num">04</span><h3>Sign</h3><p>Each day the listener signs what it saw for every route. Anyone can verify it.</p><div class="viz"><span class="stamp" id="stamp">✓ signed · 0 returned</span></div></div>
         </div>
@@ -294,8 +318,8 @@
       <h2 class="split">Three ways a prompt escapes. Three kinds of bait.</h2>
       <p class="sub pre">Each bait trips on a different failure. The red wire shows what a hit would look like.</p>
       <div class="three">
-        <div class="card catch pre"><span class="trip-label">Link opened</span><div class="bait">Shared doc: <b>teamdocs-portal…/d/&lt;one-time token&gt;</b></div><h3>Prompts read by people or tools</h3><p>If anyone, or any crawler or log pipeline, opens the link, the prompt left the serving path it was sent to.</p><span class="trip"></span></div>
-        <div class="card catch pre"><span class="trip-label">Key tried</span><div class="bait">API key: <b>tdp_live_&lt;one-time token&gt;</b></div><h3>Secrets scraped from traffic</h3><p>Leaked keys get tested fast. One attempt to use this key shows the prompt reached someone who harvests credentials.</p><span class="trip"></span></div>
+        <div class="card catch pre"><span class="trip-label">Link opened</span><div class="bait">Shared doc: <b>a private link made for this one prompt</b></div><h3>Prompts read by people or tools</h3><p>If anyone, or any crawler or log pipeline, opens the link, the prompt left the serving path it was sent to.</p><span class="trip"></span></div>
+        <div class="card catch pre"><span class="trip-label">Key tried</span><div class="bait">API key: <b>a realistic fake key made for this one prompt</b></div><h3>Secrets scraped from traffic</h3><p>Leaked keys get tested fast. One attempt to use this key shows the prompt reached someone who harvests credentials.</p><span class="trip"></span></div>
         <div class="card catch pre"><span class="trip-label">Fact recalled</span><div class="bait">Fact: <b>recovery phrase for project &lt;codename&gt; is "&lt;four words&gt;"</b></div><h3>Prompts used for training</h3><p>An invented fact can't be learned anywhere else. If a later model completes it, prompts went into training data.</p><span class="trip"></span></div>
       </div>
     </div>
@@ -305,7 +329,8 @@
     <div class="wrap">
       <p class="kicker">Live directory</p>
       <h2 class="split">Every provider, signed daily.</h2>
-      <p class="sub pre">A route's statement is withheld while a finding is reviewed privately with the provider. So if a provider's statement is several days old, it's worth asking them why.</p>
+      <p class="sub pre">Zero hits from a small sample isn't zero risk, so each row also shows the highest leak rate the data still allows, at 95% confidence. It drops as more bait goes out. A statement is withheld while a finding is reviewed privately, so a stale date is worth asking a provider about.</p>
+      <div class="dir-tools pre"><label class="sr" for="dir-q">Filter providers</label><input id="dir-q" type="search" autocomplete="off" placeholder="Filter by provider or model"></div>
       <div class="dir pre" id="dir">
         <div class="dir-head"><span>Provider</span><span>Bait returned</span><span>Last signed</span><span></span></div>
         <a href="report.html"><span class="h">Loading providers…</span><span></span><span></span><span></span></a>
@@ -322,22 +347,22 @@
     <div class="wrap">
       <div class="reel" id="reel">
         <div class="card pre">
-          <span class="who">Inference providers</span>
-          <h3>Win the security review</h3>
-          <p>Get a signed statement, a report page and a badge for each model you serve. The badge goes grey on its own if a statement is ever more than three days old.</p>
-          <div class="badge-demo" id="badge-demo"></div>
-          <a class="btn magnet" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Request coverage</a>
-        </div>
-        <div class="card pre">
           <span class="who">Teams buying inference</span>
           <h3>Watch your own endpoint</h3>
-          <p>Verity Monitor is a GitHub Action. It baits your own provider with your own key and fails the job if any bait comes back.</p>
-<pre class="code">- uses: let-the-dreamers-rise/verity/monitor@main
+          <p>Verity Monitor is a free GitHub Action. It baits your provider from your own account, so the provider can't tell it apart from your real traffic. Your key stays in your secrets.</p>
+<pre class="code">- uses: let-the-dreamers-rise/verity/monitor@v1
   with:
     base-url: https://api.your-provider.com/v1
     model: your-model
     api-key: ${{ secrets.PROVIDER_KEY }}</pre>
-          <a class="btn ghost magnet" href="https://github.com/let-the-dreamers-rise/verity#verity-monitor-watch-your-own-endpoint">Install Monitor</a>
+          <a class="btn magnet" href="https://github.com/let-the-dreamers-rise/verity#verity-monitor-watch-your-own-endpoint">Install Monitor</a>
+        </div>
+        <div class="card pre">
+          <span class="who">Inference providers</span>
+          <h3>Win the security review</h3>
+          <p>Get a signed statement, a report page and a badge for each model you serve. The badge goes grey on its own if a statement is ever more than three days old.</p>
+          <div class="badge-demo" id="badge-demo"></div>
+          <a class="btn ghost magnet" href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Request coverage</a>
         </div>
         <div class="card pre">
           <span class="who">Routers and gateways</span>
@@ -358,9 +383,11 @@
       <h2 class="split">What a clean record does and doesn't mean.</h2>
       <div class="faq pre">
         <details><summary>Does a clean record prove a provider never logs prompts?<span class="pm">+</span></summary><p>No. It's evidence, not proof. It shows that none of the bait sent to that route has been used or recalled so far. A provider could keep prompts and never touch them. What Verity can catch is prompts being read, leaked or trained on, and those are what actually hurt customers.</p></details>
-        <details><summary>Couldn't a provider just block the listener's domain?<span class="pm">+</span></summary><p>It could block the current domain if it knew to. Bait goes out in ordinary-looking requests from ordinary accounts, and the domains will rotate as the service grows. Training canaries don't use a domain at all: they rely on whether a later model can recall an invented fact.</p></details>
+        <details><summary>How much does "0 returned" really tell me?<span class="pm">+</span></summary><p>Less than it sounds, and Verity says so. With 0 hits out of 50 bait, the data still allows a leak rate of up to about 6% at 95% confidence. Each provider row shows that bound, and it shrinks every day as more bait goes out. A single hit, on the other hand, is hard evidence.</p></details>
+        <details><summary>Couldn't a provider spot the bait and skip it?<span class="pm">+</span></summary><p>The bait formats are in the open-source code, so a provider that studied them could try to filter them. Two things limit that. Verity Monitor sends bait from your own account, so a provider can't single it out without also touching its real customers' traffic. Training canaries carry no link or key at all, only an invented fact. Private, rotating bait formats are planned for paid coverage.</p></details>
+        <details><summary>Does Verity see my prompts or my API key?<span class="pm">+</span></summary><p>No. Monitor runs inside your own GitHub Actions. Your key stays in your repository's secrets, and the only thing sent to Verity's listener is the sha256 hashes of your bait, to ask whether any came back.</p></details>
         <details><summary>What happens when bait comes back?<span class="pm">+</span></summary><p>The provider is told privately first, and Verity stops signing for that route. Once the notice period ends, the route is listed as disclosed and its statement shows the count. No provider is named in public before it has been told.</p></details>
-        <details><summary>Why trust Verity's listener?<span class="pm">+</span></summary><p>You don't have to take its word alone. The bait hashes are committed to git, with a Bitcoin timestamp, before sending. Every statement is signed with a published key. All of the code is open source. The one thing you trust the listener for is not hiding a hit, and a provider can watch for that itself with Verity Monitor.</p></details>
+        <details><summary>Why trust Verity's listener?<span class="pm">+</span></summary><p>You don't have to take its word alone. The bait hashes are committed to git, with an OpenTimestamps proof, before sending. Every statement is signed with a published key, and all of the code is open source. The one thing you trust the listener for is not hiding a hit. If you'd rather not, deploy your own listener from the same code and point Verity Monitor at it.</p></details>
         <details><summary>Is it free?<span class="pm">+</span></summary><p>Coverage is free while the method is being validated. The first 21-day listening window ends on 18 December 2026.</p></details>
       </div>
     </div>
@@ -525,23 +552,48 @@ if (!hasGsap || reduce) {
     return { host, models: [...h.models], signed, newest, fresh, ret: signed.reduce((n, r) => n + r.baitReturned, 0), bait: signed.reduce((n, r) => n + r.baitDelivered, 0) };
   }).sort((a, b) => b.bait - a.bait || a.host.localeCompare(b.host));
   const fmt = (t) => new Date(t).toUTCString().slice(5, 16);
+  // Exact one-sided 95% upper bound on the leak rate after 0 hits in n trials.
+  const bound = (n) => { const u = 1 - Math.pow(0.05, 1 / n); return (u < 0.1 ? (u * 100).toFixed(1) : Math.round(u * 100)) + "%"; };
   const mk = (r) => {
     const a = document.createElement("a"); a.href = "report.html?host=" + encodeURIComponent(r.host);
     const h = document.createElement("span"); h.className = "h"; h.textContent = r.host; const sm = document.createElement("small"); sm.textContent = r.models.join(", "); h.append(sm);
     const st = document.createElement("span"); st.className = "st " + (r.ret > 0 ? "r" : r.fresh ? "g" : "");
     st.append(document.createElement("i"), document.createTextNode(!r.signed.length ? "Not yet signed" : r.ret + " of " + r.bait + " returned" + (r.fresh || r.ret ? "" : " · stale")));
+    if (r.signed.length && !r.ret && r.bait) { const b = document.createElement("small"); b.textContent = "leak rate under " + bound(r.bait) + " (95%)"; st.append(b); }
     const w = document.createElement("span"); w.className = "when"; w.textContent = r.newest ? fmt(r.newest) : "—";
     const g = document.createElement("span"); g.className = "go"; g.textContent = "→";
     a.append(h, st, w, g); return a;
   };
   const LIMIT = matchMedia("(max-width: 640px)").matches ? 5 : 8;
-  const first = rows.slice(0, LIMIT).map(mk); first.forEach((a) => dir.append(a));
+  const all = rows.map((r) => ({ r, a: mk(r), key: (r.host + " " + r.models.join(" ")).toLowerCase() }));
+  all.forEach((x, i) => { dir.append(x.a); if (i >= LIMIT) x.a.hidden = true; });
+  const first = all.slice(0, LIMIT).map((x) => x.a);
+  let more = null;
   if (rows.length > LIMIT) {
-    const more = document.createElement("button"); more.className = "dir-more"; more.textContent = "Show all " + rows.length + " providers";
-    more.onclick = () => { const extra = rows.slice(LIMIT).map(mk); extra.forEach((a) => dir.insertBefore(a, more)); more.remove();
-      if (hasGsap && !reduce) gsap.from(extra, { opacity: 0, y: 10, duration: T2, stagger: STAGGER / 2 }); ScrollTrigger && ScrollTrigger.refresh(); };
+    more = document.createElement("button"); more.className = "dir-more"; more.textContent = "Show all " + rows.length + " providers";
+    more.onclick = () => { const extra = all.slice(LIMIT).map((x) => x.a); extra.forEach((a) => (a.hidden = false)); more.remove(); more = null;
+      if (hasGsap && !reduce) gsap.from(extra, { opacity: 0, y: 10, duration: T2, stagger: STAGGER / 2 }); hasGsap && ScrollTrigger.refresh(); };
     dir.append(more);
   }
+  const q = $("#dir-q");
+  q.addEventListener("input", () => {
+    const t = q.value.trim().toLowerCase();
+    if (t && more) { more.remove(); more = null; }
+    let shown = 0;
+    all.forEach((x) => { x.a.hidden = t ? !x.key.includes(t) : false; if (!x.a.hidden) shown++; });
+    let none = $(".dir-none", dir);
+    if (!shown) { if (!none) { none = document.createElement("p"); none.className = "dir-none"; dir.append(none); } none.innerHTML = 'No provider matches. <a href="https://github.com/let-the-dreamers-rise/verity/issues/new?template=coverage.yml">Ask for it to be covered</a>.'; }
+    else if (none) none.remove();
+    hasGsap && ScrollTrigger.refresh();
+  });
+  const dl = $("#hosts"); rows.forEach((r) => { const o = document.createElement("option"); o.value = r.host; dl.append(o); });
+  $("#lookup").addEventListener("submit", (e) => {
+    const t = $("#lookup-q").value.trim().toLowerCase(); if (!t) return;
+    const hit = rows.find((r) => r.host.toLowerCase() === t) || rows.find((r) => (r.host + " " + r.models.join(" ")).toLowerCase().includes(t));
+    e.preventDefault();
+    if (hit) location.href = "report.html?host=" + encodeURIComponent(hit.host);
+    else { q.value = $("#lookup-q").value; q.dispatchEvent(new Event("input")); $("#providers").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+  });
   if (!rows.length) { const a = document.createElement("a"); a.href = "report.html"; a.textContent = "No bait has been published yet."; dir.append(a); }
   if (hasGsap && !reduce) {
     gsap.from(first, { opacity: 0, y: 12, duration: T2, stagger: STAGGER, scrollTrigger: { trigger: dir, start: "top 80%" },
@@ -577,17 +629,6 @@ if (!hasGsap || reduce) {
   };
   mm.add("(min-width: 861px)", () => build(true));
   mm.add("(max-width: 860px)", () => build(false));
-})();
-
-// ---------- readers: a sideways reel on wide screens ----------
-(function () {
-  if (!hasGsap || reduce) return;
-  gsap.matchMedia().add("(min-width: 961px)", () => {
-    const reel = $("#reel");
-    const dist = () => Math.max(0, reel.scrollWidth - reel.parentElement.clientWidth);
-    if (dist() < 40) return;
-    gsap.to(reel, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#who", start: "top top+=40", end: () => "+=" + dist() * 1.2, scrub: 0.6, pin: true, invalidateOnRefresh: true } });
-  });
 })();
 
 // ---------- final: the wire closes into a loop ----------
