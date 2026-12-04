@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: let-the-dreamers-rise/verity/monitor@v1
+      - uses: let-the-dreamers-rise/verity/monitor@main
         with:
           base-url: https://api.your-provider.com/v1
           model: your-model-name
