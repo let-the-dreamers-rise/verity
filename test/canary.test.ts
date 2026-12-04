@@ -18,6 +18,14 @@ test("every bait prompt carries both tokens in forms the listener recognises", (
   }
 });
 
+test("git and login templates put the link token in a path the listener records", () => {
+  const u = newToken(), k = newToken();
+  const all = Array.from({ length: TEMPLATE_COUNT }, (_, i) => baitPrompt(i, "https://listener.test", u, k)).join("\n");
+  assert.ok(all.includes(`listener.test/git/${u}/billing-service.git`), "git remote");
+  assert.ok(all.includes(`https://listener.test/login/${u}`), "login page");
+  for (const m of all.matchAll(/listener\.test\/(?:git|login)\/([A-Za-z0-9_-]{22})/g)) assert.equal(m[1], u);
+});
+
 test("merkle root is order independent and changes with any commitment", () => {
   const hs = Array.from({ length: 7 }, () => sha256hex(newToken()));
   assert.equal(merkleRoot(hs), merkleRoot([...hs].reverse()));

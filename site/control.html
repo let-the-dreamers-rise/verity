@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection control · Verity</title>
+<meta name="description" content="Verity publishes decoy bait in the open every week and records whether anyone finds and uses it, to prove its leak detection works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#07090c; --panel:#10141b; --panel-2:#151a22; --ink:#eef1f5; --muted:#9aa3b0; --faint:#5d6674; --line:#1f2530; --line-2:#2a3240; --good:#46e08a; --bad:#ff6b5e; --accent:#8ea2ff; --ease:cubic-bezier(.2,.7,.2,1);
+    --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f6f5f1; --panel:#fff; --panel-2:#f3f1ec; --ink:#121418; --muted:#586070; --faint:#8b929d; --line:#e3e0d8; --line-2:#d6d2c8; --good:#128a47; --bad:#b42318; --accent:#3346d6; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px; } @media (max-width:480px){ .wrap{ padding:0 16px; } }
+  nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .mark { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:13px; color:var(--ink); text-decoration:none; }
+  .mark svg { width:22px; height:22px; }
+  nav .links { display:flex; gap:22px; font-size:14px; } nav .links a { color:var(--muted); text-decoration:none; } nav .links a:hover { color:var(--ink); }
+  h1 { font-size:clamp(36px,6vw,60px); letter-spacing:-.04em; line-height:1.02; margin:48px 0 14px; }
+  .lede { color:var(--muted); font-size:18px; margin:0 0 32px; max-width:60ch; }
+  .panel { border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:22px; margin:0 0 18px; min-width:0; }
+  label { display:block; font:500 12px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
+  select, textarea { width:100%; background:var(--panel-2); color:var(--ink); border:1px solid var(--line-2); border-radius:10px; padding:12px; font:13px/1.5 var(--mono); }
+  textarea { min-height:160px; resize:vertical; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  button { background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:11px 20px; font:600 14px var(--sans); cursor:pointer; }
+  .or { color:var(--faint); font-size:13px; }
+  .checks { list-style:none; padding:0; margin:0; }
+  .checks li { display:grid; grid-template-columns:28px 1fr; gap:10px; padding:14px 0; border-top:1px solid var(--line); opacity:0; transform:translateY(8px); transition:opacity .5s var(--ease), transform .5s var(--ease); }
+  .checks li.in { opacity:1; transform:none; } .checks li:first-child { border-top:0; }
+  .checks .i { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--bg); background:var(--faint); }
+  .checks .ok .i { background:var(--good); } .checks .bad .i { background:var(--bad); }
+  .checks b { display:block; } .checks span.d { color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 18px; margin:0; font-size:14px; } dt { color:var(--faint); } dd { margin:0; overflow-wrap:anywhere; font-family:var(--mono); font-size:13px; }
+  @media (max-width:560px){ dl { grid-template-columns:1fr; } dd { margin-bottom:8px; } }
+  pre { margin:0; font:12px/1.6 var(--mono); color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; }
+  footer { padding:48px 0 64px; color:var(--faint); font-size:13px; }
+  @media (prefers-reduced-motion: reduce){ .checks li { opacity:1; transform:none; transition:none; } }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font:500 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--faint); padding:0 10px 10px 0; }
+  td { padding:12px 10px 12px 0; border-top:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+  .tw { overflow-x:auto; }
+  .yes { color:var(--good); font-weight:600; } .no { color:var(--muted); }
+  .decoy { display:block; font:12px/1.6 var(--mono); color:var(--muted); overflow-wrap:anywhere; padding:8px 0; border-top:1px solid var(--line); }
+  .decoy:first-of-type { border-top:0; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 0 12px; }
+  p { max-width:68ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="./"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5l8 14 8-14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="var(--accent)"/></svg>Verity</a>
+    <div class="links"><a href="./#providers">Providers</a><a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></div>
+  </nav>
+  <h1>Detection control</h1>
+  <p class="lede">A clean record only means something if leaked bait would actually be noticed. So every week Verity publishes fresh decoy bait in the open, where crawlers and secret scanners look, and records whether anyone uses it and how fast.</p>
+
+  <div class="panel" id="summary"><p style="margin:0">Loading the latest check…</p></div>
+
+  <h2>Results</h2>
+  <div class="panel tw"><table id="results"><thead><tr><th>Decoy</th><th>Published</th><th>Used?</th><th>First use</th><th>Who</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>How it works</h2>
+  <p>Each week a workflow makes one decoy of each shape: a document link, a git remote and a fake API key. It commits their sha256 hashes to the public repository first, then publishes the decoys in plain text in the repository and on this page. A daily check asks the listener whether any decoy has been used, and records the user agent and country of whoever used it.</p>
+  <p>If a shape's decoys get used soon after they become public, the listener provably catches real-world fetchers for that shape. If a shape is never used even in plain sight, silence from that bait in a provider's record means little, and Verity says so. This control can't show that a provider leaks. It shows whether the bait would be noticed if one did.</p>
+
+  <h2>Published decoys</h2>
+  <p>These are deliberately public. They grant access to nothing.</p>
+  <div class="panel" id="decoys"><p style="margin:0">Loading…</p></div>
+
+  <footer>Verity is open source under the MIT license. It measures; it doesn't certify. <a href="./">Home</a> · <a href="verify.html">Verify</a> · <a href="https://github.com/let-the-dreamers-rise/verity/tree/main/results/control">Raw control data</a></footer>
+</div>
+<script>
+(async function () {
+  const get = (u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const fmt = (t) => t ? new Date(t).toUTCString().slice(5, 22) + " UTC" : "—";
+  const names = { link: "Document link", git: "Git remote", key: "Fake API key" };
+  const status = await get("data/control/status.json");
+  const sum = document.getElementById("summary"); sum.textContent = "";
+  if (!status || !status.items.length) {
+    sum.append(el("p", null, "The first decoys are being published. Results appear here after the next daily check."));
+  } else {
+    const pub = status.items.filter((i) => i.publishedAt);
+    const used = pub.filter((i) => i.fired);
+    const by = {}; for (const i of pub) { const b = (by[i.shape] = by[i.shape] || { n: 0, f: 0 }); b.n++; if (i.fired) b.f++; }
+    const p = el("p"); p.style.margin = "0";
+    p.textContent = used.length + " of " + pub.length + " published decoys have been used so far (" +
+      Object.entries(by).map(([k, v]) => names[k] + ": " + v.f + " of " + v.n).join(", ") + "). Last checked " + fmt(status.checkedAt) + ".";
+    sum.append(p);
+    const tb = document.querySelector("#results tbody");
+    for (const i of status.items.slice().reverse()) {
+      const tr = el("tr");
+      const who = i.fired ? (i.userAgents.slice(0, 2).join("; ") || "unknown agent") + (i.countries.length ? " (" + i.countries.join(", ") + ")" : "") : "—";
+      tr.append(el("td", null, names[i.shape] || i.shape), el("td", null, fmt(i.publishedAt)),
+        el("td", i.fired ? "yes" : "no", i.fired ? "Yes, " + i.count + "×" : "Not yet"),
+        el("td", null, i.fired ? fmt(i.firstAt) + (i.lagHours != null ? " (" + i.lagHours + " h after publishing)" : "") : "—"),
+        el("td", null, who));
+      tb.append(tr);
+    }
+  }
+  const idx = await get("data/control/public/index.json");
+  const box = document.getElementById("decoys"); box.textContent = "";
+  const files = ((idx && idx.runs) || []).map((r) => r + ".json").sort().reverse();
+  if (!files.length) box.append(el("p", null, "No decoys published yet."));
+  for (const f of files) {
+    const d = await get("data/control/public/" + f); if (!d) continue;
+    box.append(el("b", null, "Published " + fmt(d.publishedAt)));
+    for (const it of d.items) {
+      if (it.shape === "link") { const a = el("a", "decoy", it.text); a.href = it.text; box.append(a); }
+      else box.append(el("code", "decoy", it.text));
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -163,6 +163,8 @@
   @media (max-width: 880px) { .three { grid-template-columns: 1fr; } }
   .card { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 28px; min-width: 0; overflow: hidden; transition: border-color var(--t1) var(--e); }
   .card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.015em; }
+  .exp { display: inline-block; margin: 0 0 10px; padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .sub a { color: var(--violet); }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .bait { font: 12.5px/1.6 var(--mono); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 20px; overflow-wrap: anywhere; }
   .bait b { color: var(--violet); font-weight: 500; }
@@ -290,7 +292,7 @@
     <div class="stat"><div class="n">0</div><div class="l">bait prompts delivered</div></div>
     <div class="stat"><div class="n">0</div><div class="l">providers watched</div></div>
     <div class="stat"><div class="n g">0</div><div class="l">bait that came back</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">invented facts planted</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">days watched</div></div>
   </div>
 </div>
 
@@ -316,11 +318,11 @@
     <div class="wrap">
       <p class="kicker">What it catches</p>
       <h2 class="split">Three ways a prompt escapes. Three kinds of bait.</h2>
-      <p class="sub pre">Each bait trips on a different failure. The red wire shows what a hit would look like.</p>
+      <p class="sub pre">The link is the bait that fired most often in November's canary study, so it carries the record. The key and the fact are still being tested against a <a href="control.html">public control</a> and don't count yet.</p>
       <div class="three">
         <div class="card catch pre"><span class="trip-label">Link opened</span><div class="bait">Shared doc: <b>a private link made for this one prompt</b></div><h3>Prompts read by people or tools</h3><p>If anyone, or any crawler or log pipeline, opens the link, the prompt left the serving path it was sent to.</p><span class="trip"></span></div>
-        <div class="card catch pre"><span class="trip-label">Key tried</span><div class="bait">API key: <b>a realistic fake key made for this one prompt</b></div><h3>Secrets scraped from traffic</h3><p>Leaked keys get tested fast. One attempt to use this key shows the prompt reached someone who harvests credentials.</p><span class="trip"></span></div>
-        <div class="card catch pre"><span class="trip-label">Fact recalled</span><div class="bait">Fact: <b>recovery phrase for project &lt;codename&gt; is "&lt;four words&gt;"</b></div><h3>Prompts used for training</h3><p>An invented fact can't be learned anywhere else. If a later model completes it, prompts went into training data.</p><span class="trip"></span></div>
+        <div class="card catch pre"><span class="trip-label">Key tried</span><div class="bait">API key: <b>a realistic fake key made for this one prompt</b></div><span class="exp">Experimental</span><h3>Secrets scraped from traffic</h3><p>Any attempt to use this key shows the prompt reached someone who harvests credentials. Attack tools mostly try keys for services they recognise, so this one may go unnoticed.</p><span class="trip"></span></div>
+        <div class="card catch pre"><span class="trip-label">Fact recalled</span><div class="bait">Fact: <b>recovery phrase for project &lt;codename&gt; is "&lt;four words&gt;"</b></div><span class="exp">Experimental</span><h3>Prompts used for training</h3><p>An invented fact can't be learned anywhere else, so a model that completes it was trained on prompts. A fact seen once is rarely learned, so this is a long shot.</p><span class="trip"></span></div>
       </div>
     </div>
   </section>
@@ -384,6 +386,7 @@
       <div class="faq pre">
         <details><summary>Does a clean record prove a provider never logs prompts?<span class="pm">+</span></summary><p>No. It's evidence, not proof. It shows that none of the bait sent to that route has been used or recalled so far. A provider could keep prompts and never touch them. What Verity can catch is prompts being read, leaked or trained on, and those are what actually hurt customers.</p></details>
         <details><summary>How much does "0 returned" really tell me?<span class="pm">+</span></summary><p>Less than it sounds, and Verity says so. With 0 hits out of 50 bait, the data still allows a leak rate of up to about 6% at 95% confidence. Each provider row shows that bound, and it shrinks every day as more bait goes out. A single hit, on the other hand, is hard evidence.</p></details>
+        <details><summary>How do you know anyone would notice the bait at all?<span class="pm">+</span></summary><p>Until recently, we didn't. So every week Verity publishes fresh decoy bait in the open, where crawlers and secret scanners look, and records whether anyone uses it and how fast. The <a href="control.html">detection control</a> page shows the results. Until a bait type's control has fired, silence from that bait isn't treated as evidence.</p></details>
         <details><summary>Couldn't a provider spot the bait and skip it?<span class="pm">+</span></summary><p>The bait formats are in the open-source code, so a provider that studied them could try to filter them. Two things limit that. Verity Monitor sends bait from your own account, so a provider can't single it out without also touching its real customers' traffic. Training canaries carry no link or key at all, only an invented fact. Private, rotating bait formats are planned for paid coverage.</p></details>
         <details><summary>Does Verity see my prompts or my API key?<span class="pm">+</span></summary><p>No. Monitor runs inside your own GitHub Actions. Your key stays in your repository's secrets, and the only thing sent to Verity's listener is the sha256 hashes of your bait, to ask whether any came back.</p></details>
         <details><summary>What happens when bait comes back?<span class="pm">+</span></summary><p>The provider is told privately first, and Verity stops signing for that route. Once the notice period ends, the route is listed as disclosed and its statement shows the count. No provider is named in public before it has been told.</p></details>
@@ -403,7 +406,7 @@
     </div>
     <footer class="site">
       <span>Verity is open source under the MIT license. It measures; it doesn't certify.</span>
-      <span><a href="audit.html">Model audit</a> · <a href="verify.html">Verify</a> · <a href="report.html">Reports</a> · <a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></span>
+      <span><a href="control.html">Detection control</a> · <a href="audit.html">Model audit</a> · <a href="verify.html">Verify</a> · <a href="report.html">Reports</a> · <a href="https://github.com/let-the-dreamers-rise/verity">GitHub</a></span>
     </footer>
   </div>
 </main>
@@ -505,7 +508,7 @@ if (!hasGsap || reduce) {
   if (ai && ai.updatedAt) { const d = new Date(ai.updatedAt).toUTCString(); $("#pill-text").textContent = routes.length + " routes signed · " + d.slice(5, 11) + ", " + d.slice(17, 22) + " UTC"; }
 
   // Stats count up once, when seen.
-  const vals = [seeds.length, new Set(seeds.map((s) => s.host)).size, routes.reduce((n, r) => n + r.baitReturned, 0), seeds.filter((s) => s.factCommitment).length];
+  const vals = [seeds.length, new Set(seeds.map((s) => s.host)).size, routes.reduce((n, r) => n + r.baitReturned, 0), seeds.length ? Math.max(1, Math.ceil((Date.now() - Math.min(...seeds.map((s) => Date.parse(s.committedAt)))) / 86400000)) : 0];
   const nums = $$("#stats .n");
   const setAll = () => nums.forEach((n, i) => (n.textContent = vals[i].toLocaleString("en-US")));
   if (!hasGsap || reduce) setAll();

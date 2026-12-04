@@ -1,0 +1,63 @@
+name: Control
+# Positive control for leak detection. Once a week, publish fresh decoy bait in the open
+# (this repository and the public site) after committing its hashes; every day, ask the
+# listener whether any decoy has been used. If decoys are found and used, the listener
+# provably catches real-world fetchers; if they never are, the bait is too easy to miss.
+on:
+  schedule:
+    - cron: "13 8 * * *"
+  workflow_dispatch:
+    inputs:
+      new:
+        description: Publish a new set of decoys now
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: control
+  cancel-in-progress: false
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Decide whether to publish new decoys
+        id: due
+        run: |
+          last=$(ls results/control/2*.json 2>/dev/null | sort | tail -1 | xargs -r basename | cut -c1-10)
+          age=999; if [ -n "$last" ]; then age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 )); fi
+          if [ "${{ inputs.new }}" = "true" ] || [ "$age" -ge 7 ]; then echo "new=true" >> "$GITHUB_OUTPUT"; fi
+          echo "Last control run: ${last:-none} ($age days ago)"
+      - name: Identity
+        run: |
+          git config user.name "verity-control"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Commit decoy hashes first
+        if: steps.due.outputs.new == 'true'
+        run: |
+          node src/control.ts new
+          git add results/control && git commit -m "Control decoy commitments $(date -u +%F) (before publishing)" && git pull --rebase && git push
+      - name: Publish the decoys
+        if: steps.due.outputs.new == 'true'
+        run: |
+          node src/control.ts publish
+          git add results/control && git commit -m "Control decoys published $(date -u +%F)" && git pull --rebase && git push
+      - name: Check whether any decoy was used
+        run: |
+          node src/control.ts check
+          git add results/control
+          if git diff --cached --quiet; then echo "No change."; else git commit -m "Control check $(date -u +%F)" && git pull --rebase && git push; fi
+  board:
+    needs: control
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/board.yml
+    with:
+      artifact: github-pages-control
