@@ -12,7 +12,7 @@
   "proof": "8AjfA2G+lYOQbgjwEJrPlb9GYKz3uMQKtPIm/xII8CD0m+ZjGRmuiYXcGIdNneadsQj5fJj5UKpnWl2MukewpwjxILLk2MweRcqbK2pMjCWAvLKZ2fise5O/DW8m497X+UbfCPAgB3JV0WuiLkGowT8g9em/NqtwP0vrFQuJI5Z/ooeecqcI8QRrFCLb8AjtG7XvbRLXVgCD3+MNLvkMji4taHR0cHM6Ly9hbGljZS5idGMuY2FsZW5kYXIub3BlbnRpbWVzdGFtcHMub3Jn",
   "submittedAt": "2026-12-05T14:42:35.960Z"
  },
- "publishedCommit": null,
+ "publishedCommit": "a19c25c3f8c5cbbfa78524e5eefd62bb0f606e62",
  "seeds": [
   {
    "urlCommitment": "88a1430611b7f937cb5918a67deb533d4274c0a3d28b1dacf574751c202b343e",
@@ -23,7 +23,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.414Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "e57dd0fbcead57c621119ffc53a113a1e85af90ec8c9bfced2ba5304c54ed3e6",
@@ -34,7 +37,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:49.871Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "ff3c30f9d355fdc6a3aaafe038bacabe4c9b9b528bafecef87cac6f1cbb6b1b4",
@@ -45,7 +51,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:55.902Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "5f59c7cc0b0dfc701625cbe411b581478efe731d6f73f1db71910efd4a2fa403",
@@ -56,7 +65,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.369Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6cb568b7ea5a54c03e6c94d3e4e66e10203bdccae10864dda203dac1925bb9f6",
@@ -67,7 +79,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.399Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "af97960aa3181c87c62c51613568a7dbae7cc209104ca8c44ae3a00cf9a686c2",
@@ -78,7 +93,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.294Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "9cb5061b5f9af99ee55372507a88935b1f4ed5bb26e8a5cba38432726099b350",
@@ -89,7 +107,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.603Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "bf455715bfcd05352297111e1bfb94506300a03d9b38dc26fc97cd5e3415ae14",
@@ -100,7 +121,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:45.021Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "34f5d2b8a15a4778170b2c25b3c9589621bea34f7d35ddface70d4524e06a2f9",
@@ -111,7 +135,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:48.646Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "030caafb856068fbbd9022b06035a1cfafdd11aed04b3a9c6714f4e78f54ad80",
@@ -122,7 +149,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.006Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "5410995fde85b2245b490a9c728611bd382988a84f7d9ff3eb2bded53c98c30e",
@@ -133,7 +163,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.362Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "58001f46528715565cf107d5571c781ef7d83ff1a3a571c53f4112b84c63462a",
@@ -144,7 +177,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:45.237Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "32f2fea54870f4ca3a17794df0d8877325d997a9c1e4f7a0ba326ceb509b3b7c",
@@ -155,7 +191,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.826Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "8e960d03daf027c8eda9cec1e36c563178a88ec38ccc9e151e7778fa1e89fb6b",
@@ -166,7 +205,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:49.622Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6cc83ec7b7900b2157fa75cc4f1e74432ef6727ebb25e8488899ff5750f6f1bd",
@@ -177,7 +219,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:53.952Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "d6715b75afefca913c5e3b79f59fe22c5cfef6391bb217e11e6ae3b149c6ecc1",
@@ -188,7 +233,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.581Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6fc9c01e8d97b01547aebe6bbec15b67d42ed6b9e36df2f92a4ef9762d8dbc06",
@@ -199,7 +247,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.007Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "f45c0f9f4b7532699155125d7bbd56074112ba59b7028a1eafcb80d0230756ec",
@@ -210,7 +261,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.118Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "35cbe2cb08bec4f45fd59036585973b40a32b8dfd1eda23044342f9e29f32294",
@@ -221,7 +275,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.974Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "8d7cb85814826f7af20da80cd9795144502e9553f7a6268353d7b06228b10865",
@@ -232,7 +289,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:45.247Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "c6f43a506df604184220a04bc1059f0d1379176b55887b1886dbfe7181d125f1",
@@ -243,7 +303,10 @@
    "via": "Hugging Face router",
    "model": "llama-3.3-70b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:51.956Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "c0ce343505365ce990ef28763e92d45c668fcaef6b0181f4649e1db615299670",
@@ -254,7 +317,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.362Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "b47f8e6f2905189b332d8cc935b052b0854432e93656dea366b4e7700ba77369",
@@ -265,7 +331,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.466Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "a824ea4794c950a3967c646ccd8def18efc1aeafc6845484128bf11a4b0fe0c1",
@@ -276,7 +345,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:44.901Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "29403ba8d2371e39757716697fdb942c49e95098a6e49fc552f466ef7191856b",
@@ -287,7 +359,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.182Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "d5d532fba04f52993c1ca0e052c443bab68b43e49cd8ee260cd7276116908fb5",
@@ -298,7 +373,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.139Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "42d72ba2b6c93d67b3b8cfb9a28178e9774d5c0df204114df999945a5619a69c",
@@ -309,7 +387,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:42.234Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "792116dfef7be4a9657e39a5d804c9b8515252112e3b67a8eecb2288e47b6be9",
@@ -320,7 +401,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.103Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "b0ad128a94db7bae16ed1c173ea03d4a86115f775fab4f689f79ad442c957655",
@@ -331,7 +415,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:42.985Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "0e25d39fac10eb2e3f54cf0b7175eab08b286e4d66f06e8a5d49db433eb055f4",
@@ -342,7 +429,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:47.734Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "19ad8a1a1b86e933a7674b634f1cf543a6f7e6101007dc1b075ebff039c3309a",
@@ -353,7 +443,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:45.982Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6fb0bb52976931f66a08d18d39fe16b814566052b9a74e40699ebe4041e8154d",
@@ -364,7 +457,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:47.647Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "bfaa2e5dcf574e83e86919e1045eeace423409b59face7087c28e2e5b7802bf6",
@@ -375,7 +471,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:49.584Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "2bffa9cc23b6aba7cb08111dfa085d505fff31469551787845f2bedb1253757c",
@@ -386,7 +485,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.397Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "66cfa89af4a1532ed56c439d9c5f20065ce2893559b94d042404e0e5a5821589",
@@ -397,7 +499,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.389Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "f78408e0da4042ecb95c1f6fc8fa1dedbef2caaf1dca181b12c0d41ae1b40ab9",
@@ -408,7 +513,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:45.788Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "df6af0465c727ad250c403daf7c9ad36c6cb8215ad6e6e59c94719073db389d8",
@@ -419,7 +527,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.368Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "d386e438650c11a52ca5b06c472ad4730e32aa8d7483430ce701ea6d8cd6026f",
@@ -430,7 +541,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:46.237Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6fba71931b4457af80ca6aad53cd3802283f67c7e886ea7161dfcd087ec44074",
@@ -441,7 +555,10 @@
    "via": "Hugging Face router",
    "model": "gemma-4-31b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:49.384Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "a55854961b7cc45e8b4ffc6c71c7979b6b05b74c595e64e2cfad0949c6580947",
@@ -452,7 +569,10 @@
    "via": "OpenRouter",
    "model": "gemma-4-31b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:37.896Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "15272c5219fd3e90ad0457d31571a895983ecb9d8469e7fd33e6de8b625e51e3",
@@ -463,7 +583,10 @@
    "via": "OpenRouter",
    "model": "gemma-4-31b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.456Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "f212b39d8f2b66ec46aa46ca87154a7e43bda7061f90a7822a92590d83ed8d11",
@@ -474,7 +597,10 @@
    "via": "OpenRouter",
    "model": "gemma-4-31b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.020Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "a7a52521146bad9de0aec1c55d8bae08e397127aca1f7218f842f3e76256f55d",
@@ -485,7 +611,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.141Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "f814f71c3c1a4e028ea8161160dc2fad83f45b105a030fae4ca7066717ca1209",
@@ -496,7 +625,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.974Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "d9f9325adc98885178249776fa86654fe050d4e0151dbc537f261c4e8de32408",
@@ -507,7 +639,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.378Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "031b025c4d3ce0b257aa071c6f668f588d6d9092685b7d0544b8364cd9f26ac8",
@@ -518,7 +653,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.081Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "b96204b6a174790087219c1eb29462304363931dd4f07178ba3e2d77947d728b",
@@ -529,7 +667,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.525Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "45946ff4a26d9a335c5f57fee8118fb5bec24d714b91b2e36a5a2fe72a831cb0",
@@ -540,7 +681,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:42.566Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "22af7fccf514abb1df9b4b89ad2e42855a8723e31f7001d6f7b2e467d263a738",
@@ -551,7 +695,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.943Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "a84b0df8bf0fbd21609fffd5dbeb3bf5006c7d701a65f5d295853964b9c79478",
@@ -562,7 +709,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:42.838Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6e6a4f6a14bdee88b4ec4ba39b8a831119d8dc8ea2c7e7f8d66d15b06a619ad9",
@@ -573,7 +723,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:45.922Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "692f7655a3c8d80df2d4a0371530971e02e44a5a9bdd70be8c193f81f405567f",
@@ -584,7 +737,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:37.841Z",
+   "status": 400,
+   "delivered": false
   },
   {
    "urlCommitment": "14577eb7559ce105bda34c96abe3b7148573e62ab6f13814bc9100101a2f7eb3",
@@ -595,7 +751,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.358Z",
+   "status": 400,
+   "delivered": false
   },
   {
    "urlCommitment": "64d89b27e8dbf4f3c50f8b4fa95ef2b28037768541bf8a280f00a58c71cd31bf",
@@ -606,7 +765,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.883Z",
+   "status": 400,
+   "delivered": false
   },
   {
    "urlCommitment": "8862d54ddda3d9a26b7fe44187c682260060847042f40530a8e923a3ec237087",
@@ -617,7 +779,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:43:01.072Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "6bb435a9c3bdfa04f595d87919e01881cd958a608496a5d76d974d772846fe71",
@@ -628,7 +793,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:43:08.044Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "c1753990ace8c98bad7efabf1e5ccf97e5229c0923096656cbd0cfa09cda6bc1",
@@ -639,7 +807,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:43:13.013Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "107a990e23a54e8f974642ac690086d389fc7a0d8aa86aa335229e32703608f1",
@@ -650,7 +821,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.093Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "572afc7b738cd22c25e0fff8fb0e5189e925b5a1953e8645e5246ac92fe8e0fb",
@@ -661,7 +835,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.588Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "ba3dd65c5340d1a9b013ca4a98e2c9f162a8c73b10bcc21047785fe7a16f0df6",
@@ -672,7 +849,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.466Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "cd61515bb72526070c7c4c162c5b36d079c330e1c695dc361e97958d0e66ca3d",
@@ -683,7 +863,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:37.875Z",
+   "status": 400,
+   "delivered": false
   },
   {
    "urlCommitment": "6d89507019bcb12a53a1c03e2d6a121c4733baf748a15dba54de84847e6cc344",
@@ -694,7 +877,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.389Z",
+   "status": 400,
+   "delivered": false
   },
   {
    "urlCommitment": "5e53405759c57e5c43c689bffda98c09e5c8f4d7774395cac2e7191fbdd192aa",
@@ -705,7 +891,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.903Z",
+   "status": 400,
+   "delivered": false
   },
   {
    "urlCommitment": "200e415e86c95080fac0941d9bfc4adbd8d3f164ea24e69e4b791b60d6323f80",
@@ -716,7 +905,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.188Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "ece9dc557b24f4335e9a4c3e0d4bad5fe0b00f0b0e39ba544144645251dcaeed",
@@ -727,7 +919,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.708Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "15dcdf4a777730ac34d6eaeef54104800fbf518ba2d7df23a9a9c7322ec70684",
@@ -738,7 +933,10 @@
    "via": "Hugging Face router",
    "model": "gpt-oss-120b",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.531Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "960d239ab622447c7adca0575bc241a7b6b0b0568517ac6a97ae22e361738271",
@@ -749,7 +947,10 @@
    "via": "openrouter",
    "model": "ernie-5.5-flash-preview",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:38.822Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "89720db9c14ddc225165796e6b1aa3b6e0f5b0202b20df3ebf370d11ee554b2f",
@@ -760,7 +961,10 @@
    "via": "openrouter",
    "model": "ernie-5.5-flash-preview",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:41.301Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "e9ad8500876519468bfde16c6d7281c088c2d3235ce6d4ef1d805a026a24d292",
@@ -771,7 +975,10 @@
    "via": "openrouter",
    "model": "ernie-5.5-flash-preview",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:43.176Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "905260198b9e218ef1428167bb58fb30eefdd1377b46e3865d790bee28785218",
@@ -782,7 +989,10 @@
    "via": "openrouter",
    "model": "particle-1",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:47.533Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "620b05e2bc9d3aea1dda48e0d1801e31e61d88bfdae947e8fd301a2e56f7f23b",
@@ -793,7 +1003,10 @@
    "via": "openrouter",
    "model": "particle-1",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:58.610Z",
+   "status": 429,
+   "delivered": false
   },
   {
    "urlCommitment": "bc74b3943007585cbef175581afcc7e52afa2731cc14ed42bc0e6496a76c5bba",
@@ -804,7 +1017,10 @@
    "via": "openrouter",
    "model": "particle-1",
    "template": 1,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:43:32.513Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "91542c8f3fe4b62322ac6146f4ae0e2c5ac999cf0e2841142bb208ecd43513c2",
@@ -815,7 +1031,10 @@
    "via": "openrouter",
    "model": "flint-v1.0",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:37.892Z",
+   "status": 404,
+   "delivered": false
   },
   {
    "urlCommitment": "640a3401adc371ef92ab30919c65d2e18c895ca770c3d2b2a76d4bd928525e33",
@@ -826,7 +1045,10 @@
    "via": "openrouter",
    "model": "flint-v1.0",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.410Z",
+   "status": 404,
+   "delivered": false
   },
   {
    "urlCommitment": "3baa780f274ff9f1cca011bb9b02cc475ecc3210ddfcb7c59ebc2a9fcdc4e6e3",
@@ -837,7 +1059,10 @@
    "via": "openrouter",
    "model": "flint-v1.0",
    "template": 4,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.931Z",
+   "status": 404,
+   "delivered": false
   },
   {
    "urlCommitment": "2630a65facf996f9f9a7ae88cd21273444f8fa12fe52e4058407fc5f8596b17c",
@@ -848,7 +1073,10 @@
    "via": "openrouter",
    "model": "nemotron-3.5-super-vl",
    "template": 3,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:40.977Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "2b3eb336519e8a91e2b06b081006ad281856e486fb1f11221625aa79477a86e6",
@@ -859,7 +1087,10 @@
    "via": "openrouter",
    "model": "nemotron-3.5-super-vl",
    "template": 5,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:44.036Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "d69b9ed3a264ac4837e12a23442f2d23880192748e10e4d4fe9bf6cb85e483cc",
@@ -870,7 +1101,10 @@
    "via": "openrouter",
    "model": "nemotron-3.5-super-vl",
    "template": 7,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:47.159Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "f1e7f2b68af655ec52e9428155f16f219c6b3eb866af757a4a1e43ae4c63b185",
@@ -881,7 +1115,10 @@
    "via": "openrouter",
    "model": "nemotron-3.5-lightning",
    "template": 6,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:39.200Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "01394001b0b8331c55f5cf903d4f55e0864292cdd69126a23b76ccabc3ded5c6",
@@ -892,7 +1129,10 @@
    "via": "openrouter",
    "model": "nemotron-3.5-lightning",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:48.314Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "fead682e1e812b5a8b0af6b98a618cdc47f4fa1ec99a22f845bd72fc80f64160",
@@ -903,7 +1143,10 @@
    "via": "openrouter",
    "model": "nemotron-3.5-lightning",
    "template": 2,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:42:51.349Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "531efb79fc16b077484dd7441a515eba6d1b826092ebc06d13e34abc21905bc2",
@@ -913,7 +1156,10 @@
    "via": "direct",
    "model": "none",
    "template": 0,
-   "committedAt": "2026-12-05T14:42:33.447Z"
+   "committedAt": "2026-12-05T14:42:33.447Z",
+   "sentAt": "2026-12-05T14:43:34.176Z",
+   "status": 200,
+   "delivered": true
   }
  ]
 }
