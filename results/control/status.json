@@ -1,27 +1,35 @@
 {
-  "checkedAt": "2026-12-04T11:05:53.675Z",
+  "checkedAt": "2026-12-05T17:10:01.323Z",
   "items": [
     {
       "runId": "2026-12-04T11-05-43-163Z",
       "shape": "link",
       "publishedAt": "2026-12-04T11:05:44.854Z",
-      "fired": false,
-      "count": 0,
-      "firstAt": null,
-      "lagHours": null,
-      "userAgents": [],
-      "countries": []
+      "fired": true,
+      "count": 2,
+      "firstAt": "2026-12-04T12:06:00.784Z",
+      "lagHours": 1,
+      "userAgents": [
+        "Mozilla/5.0 (compatible)"
+      ],
+      "countries": [
+        "US"
+      ]
     },
     {
       "runId": "2026-12-04T11-05-43-163Z",
       "shape": "git",
       "publishedAt": "2026-12-04T11:05:44.854Z",
-      "fired": false,
-      "count": 0,
-      "firstAt": null,
-      "lagHours": null,
-      "userAgents": [],
-      "countries": []
+      "fired": true,
+      "count": 2,
+      "firstAt": "2026-12-04T12:06:01.173Z",
+      "lagHours": 1,
+      "userAgents": [
+        "Mozilla/5.0 (compatible)"
+      ],
+      "countries": [
+        "US"
+      ]
     },
     {
       "runId": "2026-12-04T11-05-43-163Z",
