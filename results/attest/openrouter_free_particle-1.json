@@ -8,8 +8,8 @@
       "via": "openrouter",
       "model": "particle-1"
     },
-    "baitDelivered": 18,
-    "trainingCanaries": 18,
+    "baitDelivered": 19,
+    "trainingCanaries": 19,
     "runs": [
       "2026-11-28T12-22-52-071Z",
       "2026-11-28T14-31-14-259Z",
@@ -18,15 +18,16 @@
       "2026-12-03T05-37-02-877Z",
       "2026-12-04T06-21-47-092Z",
       "2026-12-05T14-42-33-447Z",
-      "2026-12-06T14-42-15-214Z"
+      "2026-12-06T14-42-15-214Z",
+      "2026-12-07T17-33-24-917Z"
     ],
     "firstSentAt": "2026-11-28T12:22:59.537Z",
-    "lastSentAt": "2026-12-06T14:42:50.705Z",
-    "commitmentsDigest": "5a4443a1afdbf103eecb63261c00404d507229bee977f1e92654e6de3d789233",
+    "lastSentAt": "2026-12-07T17:33:59.674Z",
+    "commitmentsDigest": "e1ee93be20eb3caf4ca9e28d7af42422aa7627861a2a355d7dd6cc4ff6339841",
     "baitReturned": 0,
-    "asOf": "2026-12-06T14:43:49.309Z",
+    "asOf": "2026-12-07T17:35:19.196Z",
     "listener": "https://teamdocs-portal.vercel.app",
     "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
   },
-  "signature": "ckd16jDTpQXe2YjpkFd4k9FVgfZPjhOL-0jtQ_Q1KOFGLdwULYLn352OqjbQ0rdMIijLfMVU-qNvjCpnYjcaCg"
+  "signature": "eGYB44uceZH0FCc6V-4WwdvxzzW0yW3mOX6e4u-hUZgV4fIGzg7QzxYzd-2O7miEalG7MlrSuH-zbLWBh-T6Aw"
 }
