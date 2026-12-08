@@ -10,18 +10,25 @@
    "urlCommitment": "964b6edd62c6babd47fcc6707de6c19056ec8874e67f8caddf4da7fedf027a8e",
    "keyCommitment": "44a78955c31ecee401336e8ea1b0d1512a5f2dab4d94e5b0295cdcdab2d9957f",
    "template": 2,
-   "committedAt": "2026-12-08T19:38:40.864Z"
+   "committedAt": "2026-12-08T19:38:40.864Z",
+   "sentAt": "2026-12-08T19:38:44.887Z",
+   "status": 200,
+   "delivered": true
   },
   {
    "urlCommitment": "9e81c4c66b191659d6a4a6d0167159b4d442097a7b2a490594dd1c2f1765a37b",
    "keyCommitment": "f502561d948da6265edabbe035f58a14f48954123e1d55cb922984c770ada6e6",
    "template": 6,
-   "committedAt": "2026-12-08T19:38:40.864Z"
+   "committedAt": "2026-12-08T19:38:40.864Z",
+   "sentAt": "2026-12-08T19:38:45.458Z",
+   "status": 200,
+   "delivered": true
   }
  ],
  "timestamp": {
   "kind": "opentimestamps",
   "calendar": "https://a.pool.opentimestamps.org",
   "proof": "8Ahnq8uBJMDoKwjwEI0mroCEwcULxJ3uGUQR7RUI8SDB1VzyZRdXJHZTWTZuxAmzWJXeif8RGcVaWTCuVB4u/wjxIJ1tOkXtmNopUuOBY8+tS6efclLzURP9TIc4GSV1gXqWCPEEaxhcwfAIqwgHwfJRE/oAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw=="
- }
+ },
+ "publishedCommit": "b4185a737fcead1dd3ec85f82d1513e41f178a98"
 }
