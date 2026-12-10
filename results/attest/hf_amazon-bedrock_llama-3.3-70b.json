@@ -8,8 +8,8 @@
       "via": "Hugging Face router",
       "model": "llama-3.3-70b"
     },
-    "baitDelivered": 41,
-    "trainingCanaries": 35,
+    "baitDelivered": 44,
+    "trainingCanaries": 38,
     "runs": [
       "2026-11-27T13-42-52-078Z",
       "2026-11-27T15-36-09-966Z",
@@ -24,15 +24,16 @@
       "2026-12-06T14-42-15-214Z",
       "2026-12-07T17-33-24-917Z",
       "2026-12-08T17-11-40-014Z",
-      "2026-12-09T19-27-44-534Z"
+      "2026-12-09T19-27-44-534Z",
+      "2026-12-10T21-21-58-700Z"
     ],
     "firstSentAt": "2026-11-27T13:42:57.553Z",
-    "lastSentAt": "2026-12-09T19:27:55.874Z",
-    "commitmentsDigest": "16ab011d6211625755fac75f5b695ac84a50c5ae0cf53a38a0812027b389198f",
+    "lastSentAt": "2026-12-10T21:22:09.139Z",
+    "commitmentsDigest": "ee2b4881291be177f6f5fc90e6037ac42100151768c7d8c7d6df84643b4cb803",
     "baitReturned": 0,
-    "asOf": "2026-12-09T19:29:13.007Z",
+    "asOf": "2026-12-10T21:23:25.948Z",
     "listener": "https://teamdocs-portal.vercel.app",
     "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
   },
-  "signature": "WgTOjQbSOaaKZ5uj0FZNGg132houXSWk9mx-fUoPErHgBcrH85t5SSUMlEH5kEVQJhZy95GUOv_clgEElIviAA"
+  "signature": "_rg8JjPtDm6c2nuqm67R7HGxkuqNcPMihWKPGpRt8Y2tfZzktuduXoRN3ekOYJyf1Ol0JwPmrhLeUSmCfGeaCg"
 }
