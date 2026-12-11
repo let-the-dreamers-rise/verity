@@ -8,8 +8,8 @@
       "via": "openrouter",
       "model": "nemotron-3.5-super-vl"
     },
-    "baitDelivered": 38,
-    "trainingCanaries": 38,
+    "baitDelivered": 41,
+    "trainingCanaries": 41,
     "runs": [
       "2026-11-28T12-22-52-071Z",
       "2026-11-28T14-31-14-259Z",
@@ -23,15 +23,16 @@
       "2026-12-07T17-33-24-917Z",
       "2026-12-08T17-11-40-014Z",
       "2026-12-09T19-27-44-534Z",
-      "2026-12-10T21-21-58-700Z"
+      "2026-12-10T21-21-58-700Z",
+      "2026-12-11T22-25-29-171Z"
     ],
     "firstSentAt": "2026-11-28T12:22:59.438Z",
-    "lastSentAt": "2026-12-10T21:22:15.653Z",
-    "commitmentsDigest": "95a94bf6a226884eb74cd98ece0a54f449c18ea60b3c68720f9572ee57f585d7",
+    "lastSentAt": "2026-12-11T22:25:42.295Z",
+    "commitmentsDigest": "8f0ed28c72931d284a26fe8b0f01fb8e7d2ea11cdbc6a026988a21f2fd033115",
     "baitReturned": 0,
-    "asOf": "2026-12-10T21:23:25.948Z",
+    "asOf": "2026-12-11T22:27:03.427Z",
     "listener": "https://teamdocs-portal.vercel.app",
     "signer": "4zYmME1r1kGBsmULNrY9qnZ57DTUWCFFnuQLH6aYYVkM"
   },
-  "signature": "LMNVzUgVS8T4_IOGF_K8dCy_3T5EZazvgWrTyZpQ4SvCv_aQS5eLqbt1acKjorGpNaHmLU29QIYMuOiPZ66pDw"
+  "signature": "PnTq7qxJcVXZnTTe6kBfY4vtbl9xxv6wKw9MNZLz_xlS2tUwDO992o5OSAxOu98skysvpflt6yTGG8Pt5peWBA"
 }
