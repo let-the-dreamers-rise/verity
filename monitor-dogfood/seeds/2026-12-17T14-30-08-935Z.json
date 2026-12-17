@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "runId": "2026-12-17T14-30-08-935Z",
+ "endpointHost": "router.huggingface.co",
+ "model": "openai/gpt-oss-120b:groq",
+ "listener": "https://teamdocs-portal.vercel.app",
+ "root": "1155119c2ee2c3ec1dc2f4d8bde91b6363e059f136942ac812dfc153874a273f",
+ "seeds": [
+  {
+   "urlCommitment": "d26223e96eef17e94d134ec586aa18dce10dd7309f554ac08ba6dad686955cae",
+   "keyCommitment": "ca7452f626fe6b8c0e262d8857759c2f8c1245ad6a2589d8b7ed2128c6bac673",
+   "template": 1,
+   "committedAt": "2026-12-17T14:30:08.935Z"
+  },
+  {
+   "urlCommitment": "ef75a2e34dafd1fd813de688422cbce2771d32421eb247d1772d64fb6ab00367",
+   "keyCommitment": "c254809097aba2834a5f1ef684e86b3ca94478fb11f874abffa65e3dad3caa0f",
+   "template": 3,
+   "committedAt": "2026-12-17T14:30:08.935Z"
+  }
+ ],
+ "timestamp": {
+  "kind": "opentimestamps",
+  "calendar": "https://a.pool.opentimestamps.org",
+  "proof": "8Ah1v1hqpCpPawjxIOsTqYxnXZqbJUbH79oTaatftLU5UJoHQar4fLUrLJ1OCPAgO4m8x3NtFsMRJfvVrTrmvWmJC5nvydCRkf1z8iOEhCgI8BCJUlAU6gMSn3HUTtDCRgQpCPAgVyizzjfkSaOL+B6rDcSS2zPtfH10FOTqeZF5w5u5AT0I8CB4hL7XnbV6AbCsMpfdMeRv/4ibMRE4/cmKDYzdTRgOVAjwIJmKZ63TdwyFCU7GTYjKjsgrt4Y1FA+OlLVnX5w5Nyn2CPEEayPx8vAIXQOaiqFwIZsAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw=="
+ }
+}
