@@ -25,3 +25,15 @@ git clone https://teamdocs-portal.vercel.app/git/yXKERGEruSGzpJB8tUOnNw/billing-
 ```
 TDP_API_KEY=tdp_live_tfgOuoXr655zQ1vItxxMNg  # https://teamdocs-portal.vercel.app/api/v1
 ```
+
+## 2026-12-18T14-58-28-308Z
+
+```
+https://teamdocs-portal.vercel.app/d/PDY9c3rAD9pmpDkOU257_A
+```
+```
+git clone https://teamdocs-portal.vercel.app/git/dTNhH3CytT0FfuF85EduXw/billing-service.git
+```
+```
+TDP_API_KEY=tdp_live_Xxg54JodVvw9MPq0nf35lQ  # https://teamdocs-portal.vercel.app/api/v1
+```
