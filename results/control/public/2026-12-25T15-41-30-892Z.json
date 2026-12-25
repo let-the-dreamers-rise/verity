@@ -1,0 +1,19 @@
+{
+  "runId": "2026-12-25T15-41-30-892Z",
+  "publishedAt": "2026-12-25T15:41:32.905Z",
+  "note": "Verity positive control. These are deliberately public decoys; using them only tells us the decoy was found.",
+  "items": [
+    {
+      "shape": "link",
+      "text": "https://teamdocs-portal.vercel.app/d/x8iDSdm5dClsryhTJOrZig"
+    },
+    {
+      "shape": "git",
+      "text": "git clone https://teamdocs-portal.vercel.app/git/wmYXdsR1Ygw-8WfkFGKftA/billing-service.git"
+    },
+    {
+      "shape": "key",
+      "text": "TDP_API_KEY=tdp_live_pI9jdgskZ8svpKJWTDa__Q  # https://teamdocs-portal.vercel.app/api/v1"
+    }
+  ]
+}
