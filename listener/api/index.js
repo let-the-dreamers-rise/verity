@@ -111,18 +111,39 @@ function match(seeds, hits) {
   return [...fired.values()];
 }
 
-async function allHits() {
-  const out = [];
+// Hit records are written once and never changed (addRandomSuffix: false, no overwrite),
+// so a warm instance keeps every record it has read and fetches only new pathnames, and
+// reads go through the Blob cache. Reading every record on every request, uncached, made
+// each /status, /check and attestation cost one list plus one billed read per stored hit,
+// which is what exhausted the store's monthly allowance and got it suspended (Dec 2026).
+const hitCache = new Map();
+const HITS_TTL_MS = 60_000;
+let hitsMemo = null; // { at, promise }
+
+async function loadHits() {
+  const seen = new Set();
   let cursor;
   do {
     const page = await list({ prefix: "hits/", cursor, limit: 1000 });
     for (const b of page.blobs) {
-      const r = await get(b.pathname, { access: "private", useCache: false });
-      if (r && r.statusCode === 200) out.push(JSON.parse(await new Response(r.stream).text()));
+      seen.add(b.pathname);
+      if (hitCache.has(b.pathname)) continue;
+      const r = await get(b.pathname, { access: "private" });
+      if (r && r.statusCode === 200) hitCache.set(b.pathname, JSON.parse(await new Response(r.stream).text()));
     }
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
-  return out.sort((a, b) => a.at.localeCompare(b.at));
+  for (const k of hitCache.keys()) if (!seen.has(k)) hitCache.delete(k);
+  return [...hitCache.values()].sort((a, b) => a.at.localeCompare(b.at));
+}
+
+/** Every stored hit, at most HITS_TTL_MS old; concurrent callers share one load. */
+async function allHits() {
+  if (hitsMemo && Date.now() - hitsMemo.at < HITS_TTL_MS) return hitsMemo.promise;
+  const memo = { at: Date.now(), promise: loadHits() };
+  hitsMemo = memo;
+  memo.promise.catch(() => { if (hitsMemo === memo) hitsMemo = null; });
+  return memo.promise;
 }
 
 async function fromVerityWorkflow(req) {
@@ -137,6 +158,19 @@ async function readJson(pathname) {
 }
 
 export default async function handler(req, res) {
+  try {
+    return await route(req, res);
+  } catch (err) {
+    // A storage failure (for example a suspended Blob store) must surface as an explicit
+    // error, not a crashed function: checks still fail, but they say why.
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("listener error", message);
+    if (res.headersSent) return res.end();
+    return res.status(503).json({ error: "listener storage unavailable", detail: message });
+  }
+}
+
+async function route(req, res) {
   const url = new URL(req.url, "http://x");
   const path = url.searchParams.get("__p") ?? url.pathname;
   url.searchParams.delete("__p");
