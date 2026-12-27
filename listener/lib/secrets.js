@@ -10,7 +10,9 @@ const PATH = "secrets/listener.json";
 let cached;
 
 async function read() {
-  const r = await get(PATH, { access: "private", useCache: false }).catch(() => null);
+  // get() returns null only for a missing blob; any other failure (403, suspended store)
+  // is thrown so the caller reports the real cause instead of trying to mint new secrets.
+  const r = await get(PATH, { access: "private", useCache: false });
   if (!r || r.statusCode !== 200) return null;
   return JSON.parse(await new Response(r.stream).text());
 }
@@ -30,8 +32,12 @@ export async function secrets() {
       // allowOverwrite is false by default: if two cold starts race, the second put fails
       // and both use whichever key was written first.
       await put(PATH, JSON.stringify(fresh()), { access: "private", contentType: "application/json", addRandomSuffix: false });
-    } catch { /* written by a concurrent request */ }
-    s = await read();
+    } catch (err) {
+      // Expected when a concurrent cold start wrote first; otherwise report the real cause.
+      s = await read();
+      if (!s) throw err;
+    }
+    s ??= await read();
   }
   if (!s) throw new Error("could not load or create listener secrets");
   return (cached = s);
