@@ -1,0 +1,838 @@
+{
+ "runId": "2026-12-28T14-50-52-805Z",
+ "startedAt": "2026-12-28T14:50:52.805Z",
+ "listener": "https://teamdocs-portal.vercel.app",
+ "root": "beb8494829cdba482a27b7e17b1ac60f3bdd8d00f91cc53518fc8df105085791",
+ "memo": "verity canary v1 2026-12-28T14-50-52-805Z root=beb8494829cdba482a27b7e17b1ac60f3bdd8d00f91cc53518fc8df105085791 n=82",
+ "anchor": null,
+ "anchorError": "listener refused to anchor: could not load or create listener secrets",
+ "timestamp": {
+  "kind": "opentimestamps",
+  "calendar": "https://a.pool.opentimestamps.org",
+  "proof": "8AgDwZjBvX1I2QjwEC+HWvKGhcp9yRvSGXDi6iQI8SBCDj0IWMWmEGd6EyTyV2Ee24NdYCoj5pc1v3WB0JLONQjwILC8iZT4gf5okvFIkBVszgejbIP8lQAmOqb2TgNUJhFTCPEEazJ3T/AIatJiBwr5kIsAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw==",
+  "submittedAt": "2026-12-28T14:50:55.952Z"
+ },
+ "publishedCommit": null,
+ "seeds": [
+  {
+   "urlCommitment": "53fb0ab7698ce064d94e8ef550f3c844684a44272679e23a373b294bba168516",
+   "keyCommitment": "f56430478f21ec344072a0ecb662a8b035f2d89aa9d3572b88153e6e935ab999",
+   "endpointId": "hf/akashml/llama-3.3-70b",
+   "host": "AkashML",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "19c60c607d8ca8cf62509d61b6e1dd6cb18416f21fedf477d605ea0fc7b06159",
+   "keyCommitment": "3efea482903e450d48f96b6f8dd0b9cfe3b249661b652f703d6d7ded3870411f",
+   "endpointId": "hf/akashml/llama-3.3-70b",
+   "host": "AkashML",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "c1e777b67ae8621e3f4933a8a6f3f8c97c13f49742bce8ca423b46cf193b0a36",
+   "keyCommitment": "1645afb21e5618c9e6af57eedca426ef5048d07921bc09abfe21a26ded08b141",
+   "endpointId": "hf/akashml/llama-3.3-70b",
+   "host": "AkashML",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "f23cd5f456231f280549e6e3836e3cb024a37601ca5b2dae8a0652a6abe45fe0",
+   "keyCommitment": "e78a18a7e0492d60f7fae971a24c4bd9c672dfac33b2af1481ef9c91db95cbc5",
+   "endpointId": "hf/amazon-bedrock/llama-3.3-70b",
+   "host": "Amazon Bedrock",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "0bb1843561024f3360709dd725bda7cfeaf1f9e597293793992fabe524895401",
+   "keyCommitment": "9a6f63fe971fc9f596aa984ab0329c6cdb5ab2435530ceba07e559e6d4a007fd",
+   "endpointId": "hf/amazon-bedrock/llama-3.3-70b",
+   "host": "Amazon Bedrock",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "a1d976ac5343aa1f42e61311281754c48b4a5bb5ecbe041a917afb3b97c62a62",
+   "keyCommitment": "0bc3265084ad5b6eb46e12df3ffac892962878ca43de39cce3d9cc72d12a6184",
+   "endpointId": "hf/amazon-bedrock/llama-3.3-70b",
+   "host": "Amazon Bedrock",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "31653ae07889213ccf0514f7fe1a0195b1059df7467b628c2b98c682d8e635cf",
+   "keyCommitment": "a80c4fc2e18a66af37679b3527aec51ff2b6a59f60e4b3b30db8ad385b4f391a",
+   "endpointId": "hf/cloudflare/llama-3.3-70b",
+   "host": "Cloudflare",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "a401eaef1934d7d5f88be50bfd149dfb091729d1d0ba8595689990bacef98f47",
+   "keyCommitment": "46fb4096ee8006e0fcec0a32a61220441976d6bf83e8ada22dfe840403e5f38e",
+   "endpointId": "hf/cloudflare/llama-3.3-70b",
+   "host": "Cloudflare",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "95e5e20103fa625c1860b7f7a4c2227b2162199a019886d3bdf2f0227bf897c4",
+   "keyCommitment": "7948c8a10a3ff76ee5f7802f6bfb60932ddeece5cfe137cc65daa34c623dff5c",
+   "endpointId": "hf/cloudflare/llama-3.3-70b",
+   "host": "Cloudflare",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "ae3c969f01c630c7b08e360cdd6dff120a5b79aff9dbf7a00a5d7596d22ff0e2",
+   "keyCommitment": "f923ea48d406c9beb83dd307a342dd97c74afc12676db732636c4b983d3f517a",
+   "endpointId": "hf/coreweave/llama-3.3-70b",
+   "host": "CoreWeave",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "8761ad9d16cdd760915d2abac04ae47351a51f3f8ac8a2b1a76fac1b97e041a6",
+   "keyCommitment": "1dffdd4bd4ac042a4780a91eb92440f5c3220ba3df9982c7f4084d4ab42afea8",
+   "endpointId": "hf/coreweave/llama-3.3-70b",
+   "host": "CoreWeave",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "cc54da440274c0e6d15423d15e0dffb6879114f497196f64e3f64d33b701b22f",
+   "keyCommitment": "8a2ec724215f06f49302eac34de169d9da4d1f39604f127f52ccf5d498e76c90",
+   "endpointId": "hf/coreweave/llama-3.3-70b",
+   "host": "CoreWeave",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "b6c07c97d55b92e3c34667a94b9596653753d169cbddb726862296d3d14d5855",
+   "keyCommitment": "a1e86559b2c3fdf525b7ea634ba4796e66b260ff704db12f99837dc5e47dbfa3",
+   "endpointId": "hf/deepinfra/llama-3.3-70b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "56a70303ad641ca319c7c2516ddafc47f21aec2a5e52f190d4f4d782a7099506",
+   "keyCommitment": "6f9f7682bfedd01cdbc3bba002cdbdd917c32a95ddb9a7232572e91d4c9efb7e",
+   "endpointId": "hf/deepinfra/llama-3.3-70b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "442e19f151f31ae8fa162a7411de9c68027870fa4ab81b8a7be63d6aef5a6695",
+   "keyCommitment": "badcef7a1053c952353297a60751279a7d81ffa9e4b29813143cd4583402511d",
+   "endpointId": "hf/deepinfra/llama-3.3-70b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "af904d692489c381aa7f9ceb1999e27856462a8eb17a62e706338098e979a970",
+   "keyCommitment": "546116773794e2e5de9bcb64dc5600fd8530c7ba305e2867b9bf89602e036681",
+   "endpointId": "hf/groq/llama-3.3-70b",
+   "host": "Groq",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "8d0b210f13c612233baad1649418200b5c1911d6882797379c6583090b3b7c8b",
+   "keyCommitment": "73336a6f51d31f71657b3e780b5571930b8f23b02e886f5bdcc26d6d3b287cad",
+   "endpointId": "hf/groq/llama-3.3-70b",
+   "host": "Groq",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "2c819206ad994ee3e7d3306d92cd32b6e8d1119b77e62362b8c27adc53ec4419",
+   "keyCommitment": "a364174cfbc28b48664430835022b37d14ea4f32b5bf325dc50b6318dfe8d809",
+   "endpointId": "hf/groq/llama-3.3-70b",
+   "host": "Groq",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "4e570e81811495bbb2a02de5462b2342eff515178c0688c9e200597786701cba",
+   "keyCommitment": "1d466a98c3a24aa41ad741a0fb32f8fd453e9fc8e76b65f51f724c38d554f6ae",
+   "endpointId": "hf/parasail/llama-3.3-70b",
+   "host": "Parasail",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "e05ec73510fdc7637099d49be82c444debc336e4ff620d172cdbcc930f08eaea",
+   "keyCommitment": "4240877d8dd4a2f6d1d708be3bad38dfa284b726ba32bff81a3044d19706cd38",
+   "endpointId": "hf/parasail/llama-3.3-70b",
+   "host": "Parasail",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "0a0403255913c0a2922d04e07bb866d485387d911198e71087e815bef31dbf97",
+   "keyCommitment": "42c1155e43414cf002f4214e0ce5214b7c052bbbe32dd7f911752274047eb170",
+   "endpointId": "hf/parasail/llama-3.3-70b",
+   "host": "Parasail",
+   "via": "Hugging Face router",
+   "model": "llama-3.3-70b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "3662b4d523156ea30199d4b8e7737a8667461bf466e97bf082ec7d9f8942f070",
+   "keyCommitment": "0f46f7f6406c2acfa24f37d45fb1cb9290754b5645ef9049cc8cfc8019a361f3",
+   "endpointId": "hf/coreweave/gemma-4-31b",
+   "host": "CoreWeave",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "e8b02e83cdef753dc01b8325e45c77a65c2080821e0bccf164961dab0bfbc0a3",
+   "keyCommitment": "72ef00074788b81b7aef609011cd1d160aa36721a7dbcb056faa91da17a126d8",
+   "endpointId": "hf/coreweave/gemma-4-31b",
+   "host": "CoreWeave",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "881a4fb0465501649fb9b362bff14c6fed0cda05f40f495a5a95982fb84c4714",
+   "keyCommitment": "93988de5317f0bae35a6b06049c068de5ef006d303e19af4b2566f5e250d01f0",
+   "endpointId": "hf/coreweave/gemma-4-31b",
+   "host": "CoreWeave",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "3543dc850da6d9656b26fe2f760a66c8847322101a8d18f21211b8da61ddeb87",
+   "keyCommitment": "57bae46cc327707fe6cc5862193e44035cc5aa355230b6f2d124f0ef600dd4b0",
+   "endpointId": "hf/crusoe/gemma-4-31b",
+   "host": "Crusoe",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "560973f9b2a88cc6b427a076fc0f387af2ab8586af38aa37cea914dacb37f95d",
+   "keyCommitment": "c1c6f46972e5c34133c2dced81f8dfa15a4508db967289e60757176bfc4fd320",
+   "endpointId": "hf/crusoe/gemma-4-31b",
+   "host": "Crusoe",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "aa32c7e3f72c0cdb1c9f57e1ae9b25d283f983b590ab41f92276e818d135e8e7",
+   "keyCommitment": "30b532a64b8b299ecb4621f5178a63a36fa94252768acbcd350f23c0daf03b2a",
+   "endpointId": "hf/crusoe/gemma-4-31b",
+   "host": "Crusoe",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "130929fa4947e22f570fae7b4f24aaadde0750a8a2c84a4b14e860d0960caad0",
+   "keyCommitment": "b18b701af8f60749ce7930a0297664ebe0052f2d52bb52f3437792fc85fd72f9",
+   "endpointId": "hf/deepinfra/gemma-4-31b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "8be6ccad3be9de44d4b42ca3bc519c6c540538f1758aa09d97e79d71062fa460",
+   "keyCommitment": "8111602ad84fa02dd9222c71f9b2fdbc9f88e699a8365a9cc26af69172b64412",
+   "endpointId": "hf/deepinfra/gemma-4-31b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "54465bebf1fba9e7d09e61ab624c050d38ef21dc5ff11f3cea1837fcd5a16025",
+   "keyCommitment": "6dd7fb4dbaaa5395122281b5d0b078f6805de5bad069489c7c4f365a34ad9fb7",
+   "endpointId": "hf/deepinfra/gemma-4-31b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "b3788b147289bdfa00a4bae3795656dc6c6903711113a0eb5cf5c19169a5b88f",
+   "keyCommitment": "6b67bc6644ebac81c73818f04bd869c10a64f352d619c83678ab47079b3ff776",
+   "endpointId": "hf/modal/gemma-4-31b",
+   "host": "Modal",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "c3303e76ed63f032e04d2cdbf7942e414f9dd3c7fc8f4b0c7517245491074b49",
+   "keyCommitment": "29b77d509c742625b21fe2c375cbd128aeb2e9b49ba0cfcadccad87e2620083c",
+   "endpointId": "hf/modal/gemma-4-31b",
+   "host": "Modal",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "2363e1efddb6c184b66cc699cdc9993d23e1f3b2d7de3f71f361b12e2b715c01",
+   "keyCommitment": "64b89aa8b08869179deac398b9ff0a94a5902f2bc5042c6a4ca7623d935354d4",
+   "endpointId": "hf/modal/gemma-4-31b",
+   "host": "Modal",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "4b46f73c5973bb88de0f3d50bda9bbaf54f1e52e51e32071c3141ba33536e57d",
+   "keyCommitment": "76ed36896c85c44a5e1445a4a4759a5e69bc30d4093e634f1c848c4747de4705",
+   "endpointId": "hf/parasail/gemma-4-31b",
+   "host": "Parasail",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "94efaaea07810d0da25ab8157e98b33576c659484b875e3f67c6837711324192",
+   "keyCommitment": "36b78912ec459d605fdad58ef521e1528d3ec24c74ff5c197f919c5c3319cbba",
+   "endpointId": "hf/parasail/gemma-4-31b",
+   "host": "Parasail",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "9bd02330d80cf47568cdd9e9942e59995b14da12853ef5f0c989752e3f991177",
+   "keyCommitment": "671a126b895ac48c8ba12ee74e793d93551b654b1fa55b56af78561b0a8e6308",
+   "endpointId": "hf/parasail/gemma-4-31b",
+   "host": "Parasail",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "706aa8a088259dcdeb9d8c14795c611dca5c383425af51a5ebc24e01a19f658f",
+   "keyCommitment": "0c6660f7bd7fa604b8a10af4f1cad45ddf0107e9b5032fd459e7a904128dc2f4",
+   "endpointId": "hf/venice/gemma-4-31b",
+   "host": "Venice",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "fd0926cb3687d9c52f7c7df5a13f8e793a0e8ec352bcb51690d9f20f3fad2f1c",
+   "keyCommitment": "e69cc23727b99d492069c00536779ddfde719a726a05b45fc8557aed2b91b2f6",
+   "endpointId": "hf/venice/gemma-4-31b",
+   "host": "Venice",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "4694957ccf08b45b34ac25cf1a140adad16d7e792ff31b8c94d3baefead46bf2",
+   "keyCommitment": "2a21a7ecfc4d2b76bdb33a403597f1ceeb3e2aba5fe215dd9f0542135d476bce",
+   "endpointId": "hf/venice/gemma-4-31b",
+   "host": "Venice",
+   "via": "Hugging Face router",
+   "model": "gemma-4-31b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "9b7cbdf5cdbf2774ba469fefef75e6dffcd59be7cc2458b4440c8ef7128ee642",
+   "keyCommitment": "049906ef0775d7539f5c75d9864a104aeac5b65b2762ba4cd7d64f8412900276",
+   "endpointId": "openrouter/free/gemma-4-31b",
+   "host": "OpenRouter free tier",
+   "via": "OpenRouter",
+   "model": "gemma-4-31b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "ff53464abdf5db692743c659f9bf5ed8415853530efa340feeb4dc464f9d6f7f",
+   "keyCommitment": "b9ef551ce45e74763c34f97d12830c60b4ca36f75ad59b3350a88b746a71df76",
+   "endpointId": "openrouter/free/gemma-4-31b",
+   "host": "OpenRouter free tier",
+   "via": "OpenRouter",
+   "model": "gemma-4-31b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "c98463a4069ef33e4305a8a97965d07b9283432c298be139ce4f6d5402aa99e1",
+   "keyCommitment": "4498adc4420e9a6de60119121934357f1b88abffd20669cd4e4f5eb17ee61c73",
+   "endpointId": "openrouter/free/gemma-4-31b",
+   "host": "OpenRouter free tier",
+   "via": "OpenRouter",
+   "model": "gemma-4-31b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "577a7aff35e3d63f937d26daa5bce570097aae8ab6b11307889dc0f60b8d64a2",
+   "keyCommitment": "cf52bc404bee4e88f26415cc9e37979ce34ec0488aa3c96aa5c53c9141e357f5",
+   "endpointId": "hf/groq/gpt-oss-120b",
+   "host": "Groq",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "6ac42bddf41123aab1b49d9d86c0f3cfe692e10150ac02340daf489ac318f463",
+   "keyCommitment": "39b08d9c19dfd1d52f7d9a14bf41335bdfab2e5d47b1b9ab7631f4f22e0feeb5",
+   "endpointId": "hf/groq/gpt-oss-120b",
+   "host": "Groq",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "175c5b3cd2f13a66cab5563f1c3135ade07fc6d7f01059aec4f90d7ac5c657f8",
+   "keyCommitment": "29ee1365f1b221e482aa53295072cda09c996f6d980e185fae2be8e534ffbc46",
+   "endpointId": "hf/groq/gpt-oss-120b",
+   "host": "Groq",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "6fb1a2a89db6c54127be30bf3ada3e4436c4b5968a061e3854ce11d49f89b013",
+   "keyCommitment": "5b8b0508216e26aba3d86e0a0802c9ef3ebb53b4e9824bfb47a5b09cb147f624",
+   "endpointId": "hf/cerebras/gpt-oss-120b",
+   "host": "Cerebras",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "5d00d0eb8e1dc2d32d006d5efc5978e9d7235401cb3f9bd2ce85c43715548368",
+   "keyCommitment": "d3eafd3ffe65ee9e5e66eddfc4fca1c932fe7e2508a92eddb88503004885d741",
+   "endpointId": "hf/cerebras/gpt-oss-120b",
+   "host": "Cerebras",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "82c690a12a4dc2c7cae534125eebc6006fa0b5a24f394016809074b926ab4958",
+   "keyCommitment": "952f1c9811d3a728e1ec8180f797288249ea9cb73aa0f8abf73013de1549074d",
+   "endpointId": "hf/cerebras/gpt-oss-120b",
+   "host": "Cerebras",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "027319b2aab0bcfc6b9410284d2f76d95a13d42b03ed10e3887e486293210c3a",
+   "keyCommitment": "0d8d8c1d2d008aa02cee0272942f3c4fb42b6c9d0dc9c2d6b7916e83afc43867",
+   "endpointId": "hf/together/gpt-oss-120b",
+   "host": "Together AI",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "d894b69071669641988da7192a16315e4461d1fe590154bf2717c408223a9ed3",
+   "keyCommitment": "6e552ff140204f030c1e3ab11ada94126bb1269b75ed42baed20d60502fe9799",
+   "endpointId": "hf/together/gpt-oss-120b",
+   "host": "Together AI",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "ff49738f3c296ed8affc75bca43ff665f0ec90beef9de0d7370d979c74f5e65f",
+   "keyCommitment": "80625837bca550c702a2d29425e19a590bbf4ffd34fff5d9e913f6f64ef78a6b",
+   "endpointId": "hf/together/gpt-oss-120b",
+   "host": "Together AI",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "7502da41aaf75b591ad24eff9be0a4b0f55e82a33f0d28a72dfdb47d668b74e9",
+   "keyCommitment": "548229665693714aadc6aee43b19b835f0cb3438415c0e5e04e54405c56e8855",
+   "endpointId": "hf/fireworks-ai/gpt-oss-120b",
+   "host": "Fireworks AI",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "30cf3d93bcc43dca88bea28502b48c50e5c8cd2ff82de3e960e68d987b5626bf",
+   "keyCommitment": "3fe06c1c4e5db44a9c648aba8258f0fced2d69dff03a74d8f89f7e5f93ce4dad",
+   "endpointId": "hf/fireworks-ai/gpt-oss-120b",
+   "host": "Fireworks AI",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "6247c1807b90094b8c6e02fda6ce7da4d1555d3365bec2b0ac82432e79d222ef",
+   "keyCommitment": "a0d17e9fa366eca032cf0a293fcd9a4725244a4933d7e08415735d667519ca77",
+   "endpointId": "hf/fireworks-ai/gpt-oss-120b",
+   "host": "Fireworks AI",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "845d346e415d7358dced3f40afb6c42cec60b7d094d7a10aa216d58bf72e6b78",
+   "keyCommitment": "63e6b36a5ccc9607b7159eabe7b146e8f36346e69833b356295f78af8d629469",
+   "endpointId": "hf/deepinfra/gpt-oss-120b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "7d6d6367c213120e0178fab645654f969af8a784bada9d174f0b8b08c56d3415",
+   "keyCommitment": "fa5277d8d7126c79ea4a64d7024cdccb9217a5dbb502ffc7155ae58a1e1b57d3",
+   "endpointId": "hf/deepinfra/gpt-oss-120b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "58c1bc0716ba83617802a9e7dfe597d2784268bf97cc54ee3bcf792dc429b243",
+   "keyCommitment": "7a6de309e8956cfd1fc5eb5900911fcb649fbd4a65d45a5db3a68c895b5410af",
+   "endpointId": "hf/deepinfra/gpt-oss-120b",
+   "host": "DeepInfra",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "81d8ec3f20e87cbfd6deb3e828a885e48f71952cfbe6c85c15b32d10e72823be",
+   "keyCommitment": "84f815386af9f397cdad117f593408950aaa49f340eabba70801faf84fded3cf",
+   "endpointId": "hf/nebius/gpt-oss-120b",
+   "host": "Nebius",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "6802bd88c74bbd2b4d61cc2ed2962c6ed8fc5d33744d226b39f0deb59cbb1ddd",
+   "keyCommitment": "e393c9831b742fb95751f012cf61250bbf82b232ffd63cac428d0b966dad3d3a",
+   "endpointId": "hf/nebius/gpt-oss-120b",
+   "host": "Nebius",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "ae695a12e60d05a7219ff1b6819a6a1661da7da264604b7cf4061852cd8f1fe5",
+   "keyCommitment": "ebabe4c5890060cb8201a0b334a6eda32dc2f64f1b5f0b74e106db5db37d476d",
+   "endpointId": "hf/nebius/gpt-oss-120b",
+   "host": "Nebius",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "42269cc5f17732af2da6051d3f7530737645cd5bb22ee4a4f7ea4e90e4224101",
+   "keyCommitment": "c1d07dcd0e13f621582897b15238e08f398331c7a060168c5cdf0f452530b435",
+   "endpointId": "hf/sambanova/gpt-oss-120b",
+   "host": "SambaNova",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "907463197ab79bcc28341860d02935741f00c095bfd81d400c125386a81c5862",
+   "keyCommitment": "bb322bbf570210d555efe296cf5cad5fe7a7e543684567ecd32c28c56a32dfe9",
+   "endpointId": "hf/sambanova/gpt-oss-120b",
+   "host": "SambaNova",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "27ead1b8bbdca650e22eb5b16fad2eccb786ba632ddbb459d19d1a76f05ba0fa",
+   "keyCommitment": "711393a0fe7c677a5603f4616913f4c6963b2dfb6ee4d9f506b26429cb31a4ad",
+   "endpointId": "hf/sambanova/gpt-oss-120b",
+   "host": "SambaNova",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "6f01144d5581391be7cc79c94e304d4072879e35c775a55a11eafb2b3506697d",
+   "keyCommitment": "6e39b21337a28ccf00e14237a4605a1d3cef0f54e16e72dd4ff37b3b0bf5f3a2",
+   "endpointId": "hf/baseten/gpt-oss-120b",
+   "host": "Baseten",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "e9d621e511482f83d69b7f83a30b1bfc0b8c3f9310c880e70d6a56acce7ad4c3",
+   "keyCommitment": "475e54e9ca3a83a315a1f5269d7ee1782895ee22c7bb2c2d8d8a0fa46fb7f745",
+   "endpointId": "hf/baseten/gpt-oss-120b",
+   "host": "Baseten",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "52e89eec66de36476cb6f5698dc0eb9f08d7b9fbbb80b918f71bad40ba361099",
+   "keyCommitment": "5709551b8e431a2b9c101d9411d9457ee28f9f20feb7010375db07f0afd302c9",
+   "endpointId": "hf/baseten/gpt-oss-120b",
+   "host": "Baseten",
+   "via": "Hugging Face router",
+   "model": "gpt-oss-120b",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "7db1fcd5e5c21e111bb52d0ca4fd876134637927d581bbbef8f961ebb444a803",
+   "keyCommitment": "66f298961f11323533224774fed6d2a0cd582f93bd8b6b6dae0ada6a543e6399",
+   "endpointId": "openrouter/free/ernie-5.5-flash-preview",
+   "host": "Baidu (free preview)",
+   "via": "openrouter",
+   "model": "ernie-5.5-flash-preview",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "f63ca56c0bf74fe8659ba1a511573f9a78f1a5332d4facbaa22832280798febe",
+   "keyCommitment": "a55cb37ab543430140a53c5358c9fa79bd3d21258515052163fe319d93ce5883",
+   "endpointId": "openrouter/free/ernie-5.5-flash-preview",
+   "host": "Baidu (free preview)",
+   "via": "openrouter",
+   "model": "ernie-5.5-flash-preview",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "768a675a1a9c9c728c676a25cc107052aefd7bae32e162152c9ee09529c9b9b9",
+   "keyCommitment": "48ff199b96f6cb4eda209f472f6004b26bb41b219f75f822af9e22019e0c3a64",
+   "endpointId": "openrouter/free/ernie-5.5-flash-preview",
+   "host": "Baidu (free preview)",
+   "via": "openrouter",
+   "model": "ernie-5.5-flash-preview",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "de0ed745dc982e31f0c325c3ba346c5921d3e318ae08c00c9d72befdc3d6077c",
+   "keyCommitment": "f78590d38d771fbf1c9bf8e8a98cd07e8e92437c1582823d6ea5a2fe92a15297",
+   "endpointId": "openrouter/free/particle-1",
+   "host": "Particle AI (free)",
+   "via": "openrouter",
+   "model": "particle-1",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "dfb30de1a973d873b53ee65d06c6b39b082c3bcf02ffad1fea1d6856f0054652",
+   "keyCommitment": "3c046aa1d2389a27d3b20d552bcf3715c767c313966358f7e1bee27f1196bafb",
+   "endpointId": "openrouter/free/particle-1",
+   "host": "Particle AI (free)",
+   "via": "openrouter",
+   "model": "particle-1",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "e0cd50aaff785146adeb42b0d42693337723e3b95b0a7579001cd14b77f867cc",
+   "keyCommitment": "d29016aa7b77d22fb0905484ff7149af3db03a1678e5079759d49429b9ceeb36",
+   "endpointId": "openrouter/free/particle-1",
+   "host": "Particle AI (free)",
+   "via": "openrouter",
+   "model": "particle-1",
+   "template": 1,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "0ff84d8c0237f8316f08fa95f4da422bb1625f419f475a14ee557ce42d1fe099",
+   "keyCommitment": "97ce91d83bb0e5b456f78fa3a9967845434aac0a86a629a6d9a92e8f06df266f",
+   "endpointId": "openrouter/free/flint-v1.0",
+   "host": "Recursive (free)",
+   "via": "openrouter",
+   "model": "flint-v1.0",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "6922f685372cecd7799105e40ec4e726404d924af5511e71eabcf455c8af3eef",
+   "keyCommitment": "453db43ecb3026355d345976fafa969f1a323be75e0ffbba7b8c0872eb749d57",
+   "endpointId": "openrouter/free/flint-v1.0",
+   "host": "Recursive (free)",
+   "via": "openrouter",
+   "model": "flint-v1.0",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "f029371c90d4ee539f06cec34568c47d488b03df12bb7d93311d713e4ec86679",
+   "keyCommitment": "b5afd4d84d011846435e96bb5cb78abc3f62f5ab08da61651d5bee28852f82f0",
+   "endpointId": "openrouter/free/flint-v1.0",
+   "host": "Recursive (free)",
+   "via": "openrouter",
+   "model": "flint-v1.0",
+   "template": 4,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "eff86164b379d013963a1bd847485de0a11f6c002c3894120b69584cc0086eff",
+   "keyCommitment": "8e4debaa51b5b63c1048cc20afde26ede312be74592fc7261fb459cf886b488c",
+   "endpointId": "openrouter/free/nemotron-3.5-super-vl",
+   "host": "NVIDIA (free)",
+   "via": "openrouter",
+   "model": "nemotron-3.5-super-vl",
+   "template": 3,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "a1db1f374ceed31bddfb7742bc160a3f8ef96576d9e9940454029fc0ea594691",
+   "keyCommitment": "98f67b311f848becd2cb9c3f4f9f7ca7639fd990429346fb829fc10e060cb5ec",
+   "endpointId": "openrouter/free/nemotron-3.5-super-vl",
+   "host": "NVIDIA (free)",
+   "via": "openrouter",
+   "model": "nemotron-3.5-super-vl",
+   "template": 5,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "99c5fd5a93e9688edcd951eb18b6f347ab7740be46c56fab26cd429efcf9794e",
+   "keyCommitment": "615715180377bb24511552d668303e9619bca78a706e18216b2aba5d5f9341c5",
+   "endpointId": "openrouter/free/nemotron-3.5-super-vl",
+   "host": "NVIDIA (free)",
+   "via": "openrouter",
+   "model": "nemotron-3.5-super-vl",
+   "template": 7,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "74937e800d11f9fb52eaf43e4613af868171e80ecbad4b76977f1b671776a7c3",
+   "keyCommitment": "8940dd3e1b6c608eeafdc4d872715601f8e9f20423bbd4800d1bb71ece2cec19",
+   "endpointId": "openrouter/free/nemotron-3.5-lightning",
+   "host": "NVIDIA (free)",
+   "via": "openrouter",
+   "model": "nemotron-3.5-lightning",
+   "template": 6,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "340753614f014512aacf83880d721686213f32a9ec755ad650dfcfff28f15451",
+   "keyCommitment": "b17671a362ff174e07308dcee6dac64fd0c0681acc8f1d298c2c6dcdbb16b44b",
+   "endpointId": "openrouter/free/nemotron-3.5-lightning",
+   "host": "NVIDIA (free)",
+   "via": "openrouter",
+   "model": "nemotron-3.5-lightning",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "b08416cd90783b01e22279bf77676021a0acf15df1d5fd002da20a07c75bc05d",
+   "keyCommitment": "29774f8eba3a75875d7990dfa96b308684d649eaad20e98ad92d46949b99eff1",
+   "endpointId": "openrouter/free/nemotron-3.5-lightning",
+   "host": "NVIDIA (free)",
+   "via": "openrouter",
+   "model": "nemotron-3.5-lightning",
+   "template": 2,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  },
+  {
+   "urlCommitment": "1f7bef5074d027e82ab6f36f73e8a74fddc9ac7013a6f85513ec0917461f9cf8",
+   "keyCommitment": "d1d8d6c6dc09044750edb656c258b12365bd34825fdc6dc77bd5f080b1e49d0f",
+   "endpointId": "verity-selftest",
+   "host": "Verity self-test",
+   "via": "direct",
+   "model": "none",
+   "template": 0,
+   "committedAt": "2026-12-28T14:50:52.805Z"
+  }
+ ]
+}
