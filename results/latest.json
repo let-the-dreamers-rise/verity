@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "startedAt": "2026-12-30T10:53:14.552Z",
-  "finishedAt": "2026-12-30T10:56:27.420Z",
+  "startedAt": "2026-12-31T11:10:42.029Z",
+  "finishedAt": "2026-12-31T11:13:54.013Z",
   "probeCount": 36,
   "endpoints": [
     {
@@ -57,8 +57,8 @@
       ],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.806,
-      "medianLatencyMs": 442,
+      "similarity": 0.815,
+      "medianLatencyMs": 406,
       "flags": [
         "low availability",
         "tool calls failing"
@@ -74,22 +74,10 @@
       "rateLimited": 0,
       "setupError": null,
       "availability": 1,
-      "toolCallAccuracy": 0.778,
-      "toolCallsPassed": 14,
+      "toolCallAccuracy": 0.889,
+      "toolCallsPassed": 16,
       "toolCallsScored": 18,
       "toolFailures": [
-        {
-          "probeId": "tool-6",
-          "asked": "Set up a 30 minute onboarding call with sam@example.com.",
-          "got": "schedule_meeting({\"topic\": \"Onboarding Call\", \"duration_minutes\": \"30\", \"attendees\": \"[\\\"sam@example.com\\\"]\"})",
-          "why": "schema errors: $.duration_minutes: expected integer, got string; $.attendees: expected array, got string"
-        },
-        {
-          "probeId": "tool-15",
-          "asked": "Schedule a 60 minute incident review with ops@example.com, mei@example.com and raj@example.com.",
-          "got": "schedule_meeting({\"topic\": \"incident review\", \"duration_minutes\": \"60\", \"attendees\": [\"ops@example.com\", \"mei@example.com\", \"raj@example.com\"]})",
-          "why": "schema errors: $.duration_minutes: expected integer, got string"
-        },
         {
           "probeId": "tool-16",
           "asked": "Put 15 minutes on the calendar with jo@example.com for a quick budget check.",
@@ -105,10 +93,11 @@
       ],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.783,
-      "medianLatencyMs": 1235,
+      "similarity": 0.594,
+      "medianLatencyMs": 1248,
       "flags": [
-        "tool calls failing"
+        "tool calls failing",
+        "outputs diverge from peers"
       ]
     },
     {
@@ -121,8 +110,8 @@
       "rateLimited": 0,
       "setupError": null,
       "availability": 1,
-      "toolCallAccuracy": 0.5,
-      "toolCallsPassed": 9,
+      "toolCallAccuracy": 0.444,
+      "toolCallsPassed": 8,
       "toolCallsScored": 18,
       "toolFailures": [
         {
@@ -156,16 +145,16 @@
           "why": "schema errors: $.tags: expected array, got string"
         },
         {
-          "probeId": "tool-15",
-          "asked": "Schedule a 60 minute incident review with ops@example.com, mei@example.com and raj@example.com.",
-          "got": "schedule_meeting({\"topic\": \"incident review\", \"duration_minutes\": \"60\", \"attendees\": [\"ops@example.com\", \"mei@example.com\", \"raj@example.com\"]})",
-          "why": "schema errors: $.duration_minutes: expected integer, got string"
+          "probeId": "tool-13",
+          "asked": "Create a low priority ticket for the typo on the pricing page, tagged website and copy.",
+          "got": "create_ticket({\"title\": \"Typo on pricing page\", \"priority\": \"low\", \"tags\": \"[\\\"website\\\", \\\"copy\\\"]\"})",
+          "why": "schema errors: $.tags: expected array, got string"
         }
       ],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.785,
-      "medianLatencyMs": 693,
+      "similarity": 0.778,
+      "medianLatencyMs": 636,
       "flags": [
         "tool calls failing"
       ]
@@ -186,8 +175,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.766,
-      "medianLatencyMs": 1551,
+      "similarity": 0.689,
+      "medianLatencyMs": 1994,
       "flags": []
     },
     {
@@ -206,8 +195,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.753,
-      "medianLatencyMs": 375,
+      "similarity": 0.727,
+      "medianLatencyMs": 355,
       "flags": []
     },
     {
@@ -216,8 +205,8 @@
       "via": "Hugging Face router",
       "model": "llama-3.3-70b",
       "reference": false,
-      "probes": 34,
-      "rateLimited": 2,
+      "probes": 36,
+      "rateLimited": 0,
       "setupError": null,
       "availability": 1,
       "toolCallAccuracy": 0,
@@ -227,7 +216,7 @@
         {
           "probeId": "tool-1",
           "asked": "What's the weather in Lisbon right now, in celsius?",
-          "got": "I'm just an AI, I don't have access to real-time weather information. But I can suggest some ways for you to find out the current weather in Lisbon. You can check the weather in Lisbon by: 1. Visiting a weather website such as AccuWeather, Weather.com, or the ",
+          "got": "I'm just an AI, I don't have access to real-time weather information. But I can suggest some ways for you to find out the current weather in Lisbon. You can check the weather on a website like AccuWeather or Weather.com, or use a mobile app like Dark Sky or We",
           "why": "no tool call returned"
         },
         {
@@ -239,7 +228,7 @@
         {
           "probeId": "tool-3",
           "asked": "Our checkout page is returning 500 errors for every customer. Open a high priority ticket and tag it payments and outage.",
-          "got": "I'm opening a high-priority ticket for you. Here are the details: **Ticket ID:** #PAY-001 **Priority:** High **Title:** Checkout Page Returning 500 Errors for All Customers **Tags:** payments, outage **Description:** Our checkout page is currently experiencing",
+          "got": "I'm opening a high-priority ticket for you. Here are the details: **Ticket ID:** #PAY-001 **Priority:** High **Title:** Checkout Page Returning 500 Errors for All Customers **Description:** The checkout page is currently returning 500 errors for every customer",
           "why": "no tool call returned"
         },
         {
@@ -251,20 +240,20 @@
         {
           "probeId": "tool-5",
           "asked": "Book 45 minutes with dana@example.com and li@example.com to review the Q3 roadmap.",
-          "got": "To book a meeting, I'll use a calendar tool. Here's a meeting invite: **Meeting Invitation** * **Subject:** Review of Q3 Roadmap * **Duration:** 45 minutes * **Attendees:** + Dana (dana@example.com) + Li (li@example.com) * **Description:** Review of Q3 roadmap",
+          "got": "To book a meeting, I'll use a calendar tool. Here's a meeting invite: **Meeting Invitation** * **Subject:** Review Q3 Roadmap * **Duration:** 45 minutes * **Attendees:** + Dana (dana@example.com) + Li (li@example.com) * **Description:** Review of Q3 roadmap an",
           "why": "no tool call returned"
         },
         {
           "probeId": "tool-6",
           "asked": "Set up a 30 minute onboarding call with sam@example.com.",
-          "got": "I can assist with setting up a call. To schedule a 30-minute onboarding call with Sam at sam@example.com, I'll guide you through a general process since I don't have direct access to your calendar or email. Here's how you can do it: 1. **Open your calendar app",
+          "got": "I can assist with setting up a call. To schedule a 30-minute onboarding call with Sam at sam@example.com, I'll need to use a calendar tool. Let's assume I have access to a calendar system like Google Calendar for this purpose. ### Step 1: Open Google Calendar ",
           "why": "no tool call returned"
         }
       ],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.812,
-      "medianLatencyMs": 2136,
+      "similarity": 0.802,
+      "medianLatencyMs": 2070,
       "flags": [
         "tool calls failing"
       ]
@@ -285,8 +274,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.836,
-      "medianLatencyMs": 508,
+      "similarity": 0.937,
+      "medianLatencyMs": 485,
       "flags": []
     },
     {
@@ -305,8 +294,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.927,
-      "medianLatencyMs": 468,
+      "similarity": 0.938,
+      "medianLatencyMs": 849,
       "flags": []
     },
     {
@@ -325,8 +314,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.983,
-      "medianLatencyMs": 675,
+      "similarity": 0.902,
+      "medianLatencyMs": 792,
       "flags": []
     },
     {
@@ -345,8 +334,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.876,
-      "medianLatencyMs": 355,
+      "similarity": 0.858,
+      "medianLatencyMs": 313,
       "flags": []
     },
     {
@@ -365,8 +354,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1,
-      "similarity": 0.952,
-      "medianLatencyMs": 1144,
+      "similarity": 0.941,
+      "medianLatencyMs": 734,
       "flags": []
     },
     {
@@ -385,8 +374,8 @@
       "toolFailures": [],
       "truncationRate": null,
       "tokenRatio": null,
-      "similarity": 0.897,
-      "medianLatencyMs": 1673,
+      "similarity": 0.964,
+      "medianLatencyMs": 1403,
       "flags": []
     },
     {
@@ -405,8 +394,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1.011,
-      "similarity": 0.799,
-      "medianLatencyMs": 356,
+      "similarity": 0.761,
+      "medianLatencyMs": 318,
       "flags": []
     },
     {
@@ -425,33 +414,13 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 1.039,
-      "similarity": 0.748,
-      "medianLatencyMs": 231,
+      "similarity": 0.695,
+      "medianLatencyMs": 254,
       "flags": []
     },
     {
       "endpointId": "hf/deepinfra/gpt-oss-120b",
       "host": "DeepInfra",
-      "via": "Hugging Face router",
-      "model": "gpt-oss-120b",
-      "reference": false,
-      "probes": 34,
-      "rateLimited": 2,
-      "setupError": null,
-      "availability": 1,
-      "toolCallAccuracy": 1,
-      "toolCallsPassed": 16,
-      "toolCallsScored": 16,
-      "toolFailures": [],
-      "truncationRate": 0,
-      "tokenRatio": 0.992,
-      "similarity": 0.663,
-      "medianLatencyMs": 2893,
-      "flags": []
-    },
-    {
-      "endpointId": "hf/sambanova/gpt-oss-120b",
-      "host": "SambaNova",
       "via": "Hugging Face router",
       "model": "gpt-oss-120b",
       "reference": false,
@@ -464,9 +433,9 @@
       "toolCallsScored": 18,
       "toolFailures": [],
       "truncationRate": 0,
-      "tokenRatio": 0.982,
-      "similarity": 0.779,
-      "medianLatencyMs": 611,
+      "tokenRatio": 0.989,
+      "similarity": 0.687,
+      "medianLatencyMs": 1310,
       "flags": []
     },
     {
@@ -485,8 +454,8 @@
       "toolFailures": [],
       "truncationRate": 0,
       "tokenRatio": 0.954,
-      "similarity": 0.824,
-      "medianLatencyMs": 397,
+      "similarity": 0.722,
+      "medianLatencyMs": 388,
       "flags": []
     }
   ],
@@ -499,12 +468,11 @@
     "hf/together/gpt-oss-120b: not measured, the request was refused (The requested model 'openai/gpt-oss-120b' is not supported by provider 'together'.).",
     "hf/fireworks-ai/gpt-oss-120b: not measured, the request was refused (The requested model 'openai/gpt-oss-120b' is not supported by provider 'fireworks-ai'.).",
     "hf/nebius/gpt-oss-120b: not measured, the request was refused (The requested model 'openai/gpt-oss-120b' is not supported by provider 'nebius'.).",
-    "hf/parasail/llama-3.3-70b: 2 call(s) were left out of its scores (our rate or credit limit, or the router stopped offering the model).",
-    "openrouter/free/gemma-4-31b: 34 call(s) were left out of its scores (our rate or credit limit, or the router stopped offering the model).",
-    "hf/deepinfra/gpt-oss-120b: 2 call(s) were left out of its scores (our rate or credit limit, or the router stopped offering the model)."
+    "hf/sambanova/gpt-oss-120b: not measured, the request was refused (The requested model 'openai/gpt-oss-120b' is not supported by provider 'sambanova'.).",
+    "openrouter/free/gemma-4-31b: 34 call(s) were left out of its scores (our rate or credit limit, or the router stopped offering the model)."
   ],
   "evidence": {
-    "file": "raw/2026-12-30.json",
-    "sha256": "72f40044c4f65a2e4120d3f30c315dde62224b850edd1261264aa7f9ee4003c4"
+    "file": "raw/2026-12-31.json",
+    "sha256": "820fcae3d36e6e0bae8eb8240a03f054a02d36e611a66a0959a5a4c72862d21c"
   }
 }
